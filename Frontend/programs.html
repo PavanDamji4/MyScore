@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Program - MyScore</title>
+  <link rel="icon" type="image/png" href="./assets/img/logo.png">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/dashboard.css">
+  <link rel="stylesheet" href="./assets/css/programs.css">
+</head>
+<body>
+  <main class="dashboard-container">
+    <header class="dashboard-header">
+      <div class="header-brand-group">
+        <span class="ms-logo-badge">
+          <img src="./assets/img/logo.png" alt="MyScore Logo">
+        </span>
+        <div>
+          <h1 class="dashboard-title">Your dashboard</h1>
+          <p class="dashboard-subtitle">Choose a program to continue</p>
+        </div>
+      </div>
+      <div class="user-info">
+        <span id="userEmail" class="user-email">Loading...</span>
+        <button id="logoutBtn" class="btn-logout">Logout</button>
+      </div>
+    </header>
+
+    <section class="track-banner" aria-label="Welcome">
+      <div>
+        <span class="banner-eyebrow">Welcome to MyScore</span>
+        <h2>Your academic progress, made clear.</h2>
+        <p>Pick your program to view semesters and track your scores.</p>
+      </div>
+      <span class="banner-mark" aria-hidden="true">MS</span>
+    </section>
+
+    <section class="program-grid" aria-label="Available programs">
+      <a class="program-choice" href="program-semesters.html" data-program="msbte-diploma">
+        <div class="choice-top">
+          <span class="overline">Diploma · Percentage</span>
+          <span class="status-pill status-pill-ready">Sem 6 Active</span>
+        </div>
+        <h2>MSBTE Diploma</h2>
+        <p>Enter theory, practical, and SLA marks to see your semester percentage.</p>
+        <div class="choice-meta">
+          <span>Semester 6 available</span>
+          <span>7 subjects</span>
+        </div>
+        <ul class="choice-list">
+          <li>Automatic subject totals</li>
+          <li>Saved marks and PDF export</li>
+        </ul>
+        <span class="program-cta">Open MSBTE Semesters →</span>
+      </a>
+
+      <a class="program-choice program-choice-featured" href="program-semesters.html" data-program="mitvpu-btech-it-le">
+        <div class="choice-top">
+          <span class="overline">B.Tech IT · Lateral Entry · CGPA</span>
+          <span class="status-pill status-pill-blue">Sem 3 Active</span>
+        </div>
+        <h2>MIT-VPU</h2>
+        <p>Track your semester results with live SGPA, CGPA, and score planning.</p>
+        <div class="choice-meta">
+          <span>Semester 3 available</span>
+          <span>9 courses</span>
+        </div>
+        <ul class="choice-list">
+          <li>Live SGPA and CGPA</li>
+          <li>Scholarship progress and target planner</li>
+        </ul>
+        <span class="program-cta">Open MIT-VPU Semesters →</span>
+      </a>
+    </section>
+
+  </main>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+  <script src="./assets/js/firebase-config.js"></script>
+  <script src="./assets/js/programs.js"></script>
+</body>
+</html>

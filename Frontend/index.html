@@ -4,78 +4,224 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MyScore - Diploma Percentage Calculator</title>
+  <title>MyScore - MSBTE &amp; MIT-VPU Academic Calculator</title>
+  <link rel="icon" type="image/png" href="./assets/img/logo.png">
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="./assets/css/landing.css">
 </head>
 
 <body>
-
-  
-  
   <!-- Navigation -->
   <nav class="navbar">
     <div class="container nav-container">
-      <div class="nav-logo">
-        <div class="logo-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-            <path
-              d="M9 2v2H7v2H5v2H3v10h2v2h2v2h10v-2h2v-2h2V8h-2V6h-2V4h-2V2H9zm0 2h4v2h2v2h2v2h2v6h-2v2h-2v2H9v-2H7v-2H5v-6h2V8h2V6h2V4z" />
-          </svg>
-        </div>
+      <a href="index.html" class="nav-logo">
+        <span class="ms-logo-badge">
+          <img src="./assets/img/logo.png" alt="MyScore Logo">
+        </span>
         <span class="logo-text">MyScore</span>
-      </div>
+      </a>
       <div class="nav-links">
-        <a href="#home" class="nav-link">Home</a>
-        <a href="#about" class="nav-link">How it Works</a>
-        <a href="login.html" class="btn btn-primary btn-sm">Sign In</a>
+        <a href="#programs" class="nav-link">Programs</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#about" class="nav-link">Workflow</a>
+        <a href="login.html" class="btn btn-primary btn-sm nav-signin">Sign In</a>
       </div>
     </div>
   </nav>
 
   <!-- Hero Section -->
   <section class="hero" id="home">
-    <div class="container">
+    <div class="container hero-grid">
       <div class="hero-content">
-        <h1 class="hero-title">Academic Performance Tracking Simplified</h1>
+        <span class="hero-pill">
+          <span class="pill-dot"></span>
+          Academic score tracking, made simple
+        </span>
+        <h1 class="hero-title">Know where you stand.<br><span>Plan what comes next.</span></h1>
         <p class="hero-subtitle">
-          Grade calculation tool for MSBTE diploma students.
-          Accurate, fast, and secure percentage analysis.
+          Track your semester results, explore score targets, and keep your academic progress in one place.
         </p>
         <div class="hero-buttons">
-          <a href="signup.html" class="btn btn-primary btn-lg">Create Account</a>
-          <a href="login.html" class="btn btn-secondary btn-lg">Student Login</a>
+          <a href="signup.html" class="btn btn-primary btn-lg">Get started <span aria-hidden="true">→</span></a>
+          <a href="login.html" class="btn btn-secondary btn-lg">Sign in</a>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric-item">
+            <strong>Two tracks</strong>
+            <span>Diploma &amp; B.Tech</span>
+          </div>
+          <div class="metric-item">
+            <strong>Live results</strong>
+            <span>See changes instantly</span>
+          </div>
+          <div class="metric-item">
+            <strong>Made for students</strong>
+            <span>Clear, useful tools</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Preview Card -->
+      <div class="hero-preview" aria-hidden="true">
+        <div class="preview-window">
+          <div class="preview-topbar">
+            <div class="preview-dots"><span></span><span></span><span></span></div>
+            <span class="preview-label">Your semester at a glance</span>
+          </div>
+          <div class="preview-kpis">
+            <div class="preview-kpi kpi-accent">
+              <span>Live SGPA</span>
+              <strong>8.96</strong>
+            </div>
+            <div class="preview-kpi">
+              <span>CGPA (LE)</span>
+              <strong>8.96</strong>
+            </div>
+            <div class="preview-kpi kpi-green">
+              <span>Progress</span>
+              <strong>On track</strong>
+            </div>
+          </div>
+          <div class="preview-rows">
+            <div class="preview-row">
+              <div>
+                <strong>Engineering Mathematics</strong>
+                <small>AS2007 · 4 Cr · 50/50</small>
+              </div>
+              <span class="preview-score">92 / 100 · O</span>
+            </div>
+            <div class="preview-row">
+              <div>
+                <strong>Python for Data Science</strong>
+                <small>SC2023 · 3 Cr · 80/20</small>
+              </div>
+              <span class="preview-score">84 / 100 · A+</span>
+            </div>
+            <div class="preview-row">
+              <div>
+                <strong>Database Management Systems</strong>
+                <small>SC2110 · 3 Cr · 50/50</small>
+              </div>
+              <span class="preview-score">88 / 100 · A+</span>
+            </div>
+          </div>
+          <div class="preview-footer">
+            <span>Keep your scores up to date</span>
+            <span class="preview-chip">Ready to plan</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Features Section Removed -->
+  <!-- Supported Programs -->
+  <section class="programs-showcase" id="programs">
+    <div class="container">
+      <div class="section-intro">
+        <span class="section-tag">Your study track</span>
+        <h2 class="section-title">The tools you need, in one place</h2>
+        <p class="section-desc">Choose your program to see the right calculator and semester details.</p>
+      </div>
+      <div class="tracks-grid">
+        <article class="track-card">
+          <div class="track-badge">MSBTE Diploma</div>
+          <h3>Semester Percentage Calculator</h3>
+          <p>Enter your theory, practical, and SLA marks to see your semester percentage.</p>
+          <ul class="track-points">
+            <li>Semester 6 calculator</li>
+            <li>Automatic totals and percentage</li>
+            <li>Save and export your marksheet</li>
+          </ul>
+        </article>
+        <article class="track-card track-card-featured">
+          <div class="track-badge badge-blue">MIT-VPU · B.Tech IT (LE)</div>
+          <h3>SGPA, CGPA &amp; Scholarship Calculator</h3>
+          <p>Follow your semester performance with live SGPA, CGPA, and score planning.</p>
+          <ul class="track-points">
+            <li>Semester 3 SGPA and CGPA</li>
+            <li>Scholarship progress tracking</li>
+            <li>Exam and next-semester planning</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-intro">
+        <span class="section-tag">Capabilities</span>
+        <h2 class="section-title">Everything You Need to Plan Your Score</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </div>
+          <h3>Live score updates</h3>
+          <p>See your totals, grades, and semester results update as you enter marks.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 20V10"></path><path d="M18 20V4"></path><path d="M6 20v-4"></path>
+            </svg>
+          </div>
+          <h3>Program rules built in</h3>
+          <p>Scores are calculated using the rules for your selected program.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+            </svg>
+          </div>
+          <h3>Scholarship progress</h3>
+          <p>Keep an eye on your eligibility as your results change.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle>
+            </svg>
+          </div>
+          <h3>Plan your next result</h3>
+          <p>Explore target scores and export a clear marksheet when you need it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- How It Works Section -->
   <section class="how-it-works" id="about">
     <div class="container">
-      <h2 class="section-title">Workflow</h2>
+      <div class="section-intro">
+        <span class="section-tag">Workflow</span>
+        <h2 class="section-title">Ready in Four Quick Steps</h2>
+      </div>
       <div class="steps-grid">
         <div class="step-card">
           <div class="step-number">1</div>
-          <h3>Register</h3>
-          <p>Create your account.</p>
+          <h3>Sign In</h3>
+          <p>Create your MyScore student account in seconds.</p>
         </div>
         <div class="step-card">
           <div class="step-number">2</div>
-          <h3>Select Term</h3>
-          <p>Choose your current academic semester.</p>
+          <h3>Pick Program</h3>
+          <p>Choose between MSBTE Diploma or MIT-VPU B.Tech IT.</p>
         </div>
         <div class="step-card">
           <div class="step-number">3</div>
-          <h3>Input Data</h3>
-          <p>Enter your subject marks accurately.</p>
+          <h3>Enter Marks</h3>
+          <p>Type your CIA &amp; ESA scores and watch totals update live.</p>
         </div>
         <div class="step-card">
           <div class="step-number">4</div>
-          <h3>Analyze</h3>
-          <p>Get instant calculation and insights.</p>
+          <h3>Plan &amp; Export</h3>
+          <p>Check target exam scores and export your PDF marksheet.</p>
         </div>
       </div>
     </div>
@@ -83,19 +229,25 @@
 
   <!-- CTA Section -->
   <section class="cta-section">
-    <div class="container">
-      <h2>Start Calculating Now</h2>
-      <p>Join the community of students striving for academic excellence.</p>
-      <a href="signup.html" class="btn btn-secondary btn-lg" style="background: white; color: var(--primary-color);">Get
-        Started</a>
+    <div class="container cta-inner">
+      <h2>Start Tracking Your Score Today</h2>
+      <p>Clear results and practical tools to help you plan ahead.</p>
+      <div class="cta-actions">
+        <a href="signup.html" class="btn btn-lg cta-btn-white">Create Free Account</a>
+        <a href="login.html" class="btn btn-lg cta-btn-outline">Sign In</a>
+      </div>
     </div>
   </section>
 
-
   <!-- Footer -->
   <footer class="footer">
-    <div class="container">
-      <p>&copy; 2026 MyScore. All rights reserved.</p>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="ms-logo-badge" style="width:28px;height:28px;border-radius:7px;">
+          <img src="./assets/img/logo.png" alt="MyScore">
+        </span>
+        <span>&copy; 2026 MyScore. Student academic utility.</span>
+      </div>
       <p class="footer-link">
         <a href="admin-login.html">Administration</a>
       </p>

@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Select Semester - MyScore</title>
+  <link rel="icon" type="image/png" href="./assets/img/logo.png">
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="./assets/css/dashboard.css">
 </head>
@@ -11,11 +12,17 @@
   <div class="dashboard-container">
     <!-- Header -->
     <div class="dashboard-header">
-      <div>
-        <h1 class="dashboard-title">Select Your Semester</h1>
-        <p class="dashboard-subtitle">Choose a semester to calculate your percentage</p>
+      <div style="display:flex;align-items:center;gap:0.9rem;">
+        <a href="programs.html" class="ms-logo-badge" aria-label="MyScore Programs">
+          <img src="./assets/img/logo.png" alt="MyScore Logo">
+        </a>
+        <div>
+          <h1 class="dashboard-title">Select Your Semester</h1>
+          <p class="dashboard-subtitle">Choose a semester to calculate your percentage</p>
+        </div>
       </div>
       <div class="user-info">
+        <a href="programs.html" class="btn btn-secondary" style="padding: 0.45rem 0.9rem;">Switch Program</a>
         <span class="user-email" id="userEmail">Loading...</span>
         <button class="btn-logout" id="logoutBtn">Logout</button>
       </div>

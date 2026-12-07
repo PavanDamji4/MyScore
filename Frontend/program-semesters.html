@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Semester - MyScore</title>
+  <link rel="icon" type="image/png" href="./assets/img/logo.png">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/dashboard.css">
+  <link rel="stylesheet" href="./assets/css/programs.css">
+</head>
+<body>
+  <main class="dashboard-container">
+    <header class="dashboard-header">
+      <div class="header-brand-group">
+        <a href="programs.html" class="ms-logo-badge" aria-label="MyScore Programs">
+          <img src="./assets/img/logo.png" alt="MyScore Logo">
+        </a>
+        <div>
+          <a class="small-back" href="programs.html">← Switch Program</a>
+          <h1 class="dashboard-title" id="programTitle">Select Your Semester</h1>
+          <p class="dashboard-subtitle" id="programSubtitle">Choose a semester to calculate your score</p>
+        </div>
+      </div>
+      <div class="user-info">
+        <span id="userEmail" class="user-email">Loading...</span>
+        <button id="logoutBtn" class="btn-logout">Logout</button>
+      </div>
+    </header>
+
+    <nav aria-label="Breadcrumb" class="breadcrumb-bar">
+      <a href="programs.html">Programs</a> / <span id="crumbProgram"></span>
+    </nav>
+
+    <section class="program-summary-card" id="programSummaryCard"></section>
+
+    <section id="semesterGrid" class="semester-grid" aria-label="Semesters"></section>
+
+    <section class="info-strip" id="semesterFooterInfo"></section>
+  </main>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+  <script src="./assets/js/firebase-config.js"></script>
+  <script src="./assets/js/programs.js"></script>
+</body>
+</html>

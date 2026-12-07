@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIT-VPU Semester 3 CGPA Calculator - MyScore</title>
+  <link rel="icon" type="image/png" href="./assets/img/logo.png">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/mitvpu.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+  <main class="ms3-wrap">
+    <header class="ms3-header">
+      <a class="brand" href="program-semesters.html">
+        <span class="ms-logo-badge">
+          <img src="./assets/img/logo.png" alt="MyScore Logo">
+        </span>
+        <span>
+          MyScore
+          <small>MIT-VPU · B.Tech IT (Lateral Entry)</small>
+        </span>
+      </a>
+      <div class="ms3-user">
+        <span id="studentEmail">Loading...</span>
+        <a class="header-link" href="program-semesters.html">← Semesters</a>
+        <a class="header-link" href="programs.html">Switch Program</a>
+        <button id="logoutBtn" class="btn-logout-sm" type="button">Logout</button>
+      </div>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="programs.html">Programs</a> /
+      <a href="program-semesters.html">MIT-VPU</a> /
+      <span>Semester 3</span>
+    </nav>
+
+    <div class="page-title">
+      <div>
+        <p class="eyebrow">B.Tech IT · Lateral Entry · 23 Credits</p>
+        <h1>Semester 3 SGPA &amp; CGPA Calculator</h1>
+        <p class="subtitle-muted">Live calculation: enter or adjust any marks below to see your SGPA, CGPA, and scholarship status update instantly.</p>
+      </div>
+      <div class="page-actions">
+        <button id="loadBtn" type="button" class="btn-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Load Saved
+        </button>
+        <button id="clearBtn" type="button" class="btn-icon btn-danger-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+          Clear
+        </button>
+        <button id="printBtn" type="button" class="btn-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Print
+        </button>
+        <button id="pdfBtn" type="button" class="btn-icon primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          Export PDF
+        </button>
+      </div>
+    </div>
+
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+
+    <nav class="tabs" role="tablist" aria-label="Semester 3 views">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="calculator" type="button">Calculator</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="planner" type="button">Target &amp; Sem 4 Planner</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="rules" type="button">Rules &amp; Marking Scheme</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="math" type="button">How the Math Works</button>
+    </nav>
+
+    <section class="summary" aria-label="Semester summary">
+      <div>
+        <span>Total Credits</span>
+        <strong>23</strong>
+        <small id="evaluatedCount">0 / 9 subjects entered</small>
+      </div>
+      <div>
+        <span>Credit-Points</span>
+        <strong id="summaryPoints">0 / 230</strong>
+        <small>Need ≥ 190 for scholarship</small>
+      </div>
+      <div class="summary-highlight">
+        <span>Live SGPA</span>
+        <strong id="summarySgpa">0.00</strong>
+        <small>Updates instantly as you type</small>
+      </div>
+      <div class="summary-highlight">
+        <span>Live CGPA (LE)</span>
+        <strong id="summaryCgpa">0.00</strong>
+        <small>Sem 3 is 1st sem (CGPA = SGPA)</small>
+      </div>
+      <div class="scholarship-cell">
+        <span>Scholarship (&gt; 8.25)</span>
+        <strong id="scholarshipBadge" class="badge badge-pending">Enter Marks</strong>
+        <small id="scholarshipNote">Strictly &gt; 8.25 (min 190 credit-pts)</small>
+      </div>
+    </section>
+
+    <section id="view-calculator" class="tab-view active">
+      <div class="toolbar">
+        <div class="toolbar-info">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Live calculation enabled · EM, DM &amp; DBMS use <strong>15 + 15</strong> minor scaling · Only <strong>DLCA</strong> has a 15/20 scale option</span>
+        </div>
+        <button id="settingsBtn" type="button">Grade Settings</button>
+      </div>
+
+      <div class="calculator-frame">
+        <div id="courseList" class="marksheet-wrap" aria-live="polite"></div>
+      </div>
+
+      <p class="disclaimer">Student aid only · Grade bands and rounding are unverified — confirm with MIT-VPU.</p>
+    </section>
+
+    <section id="view-planner" class="tab-view">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Exam Strategy &amp; Continuation</p>
+          <h2>Required Final Marks &amp; Sem 4 SGPA Planner</h2>
+        </div>
+      </div>
+      <div id="plannerContent"></div>
+    </section>
+
+    <section id="view-rules" class="tab-view">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">University Reference</p>
+          <h2>MIT-VPU Rules and Marking Scheme</h2>
+        </div>
+      </div>
+      <div id="rulesContent"></div>
+    </section>
+
+    <section id="view-math" class="tab-view">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Calculation Reference</p>
+          <h2>How the Math Works</h2>
+        </div>
+      </div>
+      <div id="mathContent"></div>
+    </section>
+
+    <dialog id="settingsDialog">
+      <form method="dialog">
+        <div class="dialog-head">
+          <h2>Grade Settings</h2>
+          <button type="submit" aria-label="Close">Close</button>
+        </div>
+        <p class="unverified">Grade bands, rounding, and ESA minimum pass percentage are unverified. Confirm them with your university.</p>
+        <div id="gradeSettings"></div>
+        <label class="check-label">
+          <input id="rounding" type="checkbox">
+          Round course total to nearest integer before grade lookup
+        </label>
+        <label class="check-label">
+          <input id="esaMinimumEnabled" type="checkbox">
+          Apply an ESA minimum pass mark (%)
+        </label>
+        <label class="esa-min-field">
+          ESA minimum pass (%)
+          <input id="esaMinimum" type="number" min="0" max="100" value="40">
+        </label>
+        <div class="dialog-actions">
+          <button id="resetSettings" type="button">Reset to Defaults</button>
+          <button id="saveSettings" type="button" class="primary">Save Settings</button>
+        </div>
+      </form>
+    </dialog>
+
+    <footer>MyScore · MIT-VPU B.Tech IT (Lateral Entry) · Student aid only, not an official result source.</footer>
+  </main>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+  <script src="./assets/js/firebase-config.js"></script>
+  <script src="./assets/js/mitvpu/rules.js"></script>
+  <script src="./assets/js/mitvpu/engine.js"></script>
+  <script src="./assets/js/mitvpu/ui.js"></script>
+</body>
+</html>
