@@ -1,7 +1,10 @@
 /* Professional Calculator Styles */
 
 body {
-  background-color: #f1f5f9;
+  background:
+    radial-gradient(circle at 8% 8%, rgba(59, 130, 246, 0.08), transparent 36%),
+    #f1f5f9;
+  min-height: 100vh;
 }
 
 .calculator-container {
@@ -304,10 +307,17 @@ body {
     align-items: flex-start;
   }
 
+  .marks-input {
+    width: 64px;
+    min-height: 40px;
+    font-size: 16px;
+  }
+
   .header-actions {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     width: 100%;
-    justify-content: flex-start;
+    gap: 0.65rem;
   }
 
   .calculator-card {

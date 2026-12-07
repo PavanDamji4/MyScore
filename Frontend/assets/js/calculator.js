@@ -97,7 +97,8 @@ printBtn.addEventListener('click', () => {
 
 // Back button
 backBtn.addEventListener('click', () => {
-  window.location.href = 'dashboard.html';
+  localStorage.setItem('lastProgram', 'msbte-diploma');
+  window.location.href = 'program-semesters.html';
 });
 
 // Logout

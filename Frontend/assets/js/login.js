@@ -59,10 +59,10 @@ loginForm.addEventListener('submit', async (e) => {
 
       showAlert('Login successful! Redirecting...', 'success');
 
-      // Redirect to dashboard
+      // Redirect to program selection (MSBTE vs MIT-VPU)
       setTimeout(() => {
-        window.location.href = 'dashboard.html';
-      }, 1500);
+        window.location.href = 'programs.html';
+      }, 1000);
     } else {
       showAlert(data.message || 'Login failed', 'error');
       loginBtn.disabled = false;
