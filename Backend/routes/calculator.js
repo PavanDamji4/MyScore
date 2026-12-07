@@ -6,18 +6,41 @@ const verifyToken = require('../middleware/authMiddleware');
 // Save calculation
 router.post('/save', verifyToken, async (req, res) => {
   try {
-    const { semester, subjects, totalObtained, totalMax, percentage } = req.body;
+    const {
+      program = 'msbte-diploma',
+      semester,
+      subjects,
+      totalObtained = null,
+      totalMax = null,
+      percentage = null,
+      inputState = null,
+      settings = null,
+      results = null,
+      sgpa = null,
+      cgpa = null,
+      credits = null,
+      creditPoints = null
+    } = req.body;
     const userId = req.user.uid;
 
     const calculationData = {
-      userId: userId,
-      semester: semester,
-      subjects: subjects,
-      totalObtained: totalObtained,
-      totalMax: totalMax,
-      percentage: percentage,
+      userId,
+      program,
+      semester,
+      subjects,
+      totalObtained,
+      totalMax,
+      percentage,
       timestamp: admin.firestore.FieldValue.serverTimestamp()
     };
+
+    if (inputState !== null) calculationData.inputState = inputState;
+    if (settings !== null) calculationData.settings = settings;
+    if (results !== null) calculationData.results = results;
+    if (sgpa !== null) calculationData.sgpa = sgpa;
+    if (cgpa !== null) calculationData.cgpa = cgpa;
+    if (credits !== null) calculationData.credits = credits;
+    if (creditPoints !== null) calculationData.creditPoints = creditPoints;
 
     const docRef = await db.collection('calculations').add(calculationData);
 
@@ -53,7 +76,7 @@ router.get('/history/:userId', verifyToken, async (req, res) => {
     const snapshot = await db.collection('calculations')
       .where('userId', '==', userId)
       .orderBy('timestamp', 'desc')
-      .limit(10)
+      .limit(25)
       .get();
 
     const calculations = [];
