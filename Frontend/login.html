@@ -11,8 +11,10 @@
 </head>
 
 <body>
-  <div class="auth-container">
-    <div class="auth-box">
+  <main class="auth-container auth-page-login">
+    <div class="auth-shell">
+      <section class="auth-box" aria-labelledby="authTitle">
+      <a class="auth-back auth-back-mobile" href="index.html">← Back to MyScore</a>
       <!-- Logo -->
       <div class="auth-logo">
         <a href="index.html" aria-label="MyScore Home">
@@ -23,13 +25,8 @@
       </div>
 
       <!-- Title -->
-      <a href="index.html"><h1 class="auth-title">MyScore</h1></a>
-      <p class="auth-subtitle">Sign in to access your academic calculators</p>
-      <div class="auth-badges">
-        <span class="auth-badge">MSBTE Diploma</span>
-        <span class="auth-badge">MIT-VPU B.Tech IT</span>
-        <span class="auth-badge">Live SGPA &amp; PDF</span>
-      </div>
+      <h1 class="auth-title" id="authTitle">Welcome back</h1>
+      <p class="auth-subtitle">Sign in to continue with your academic progress.</p>
 
       <!-- Alert (Hidden by default) -->
       <div id="alert" class="alert" style="display: none;"></div>
@@ -37,15 +34,15 @@
       <!-- Login Form -->
       <form id="loginForm" class="auth-form">
         <div class="form-group">
-          <label class="form-label">Email Address</label>
-          <input type="email" id="email" class="form-control" placeholder="name@example.com" required>
+          <label class="form-label" for="email">Email address</label>
+          <input type="email" id="email" class="form-control" placeholder="name@example.com" autocomplete="email" required>
         </div>
 
         <div class="form-group">
-          <label class="form-label">Password</label>
+          <label class="form-label" for="password">Password</label>
           <div class="password-group">
-            <input type="password" id="password" class="form-control" placeholder="••••••••" required>
-            <button type="button" class="password-toggle" onclick="togglePassword('password')">
+            <input type="password" id="password" class="form-control" placeholder="••••••••" autocomplete="current-password" required>
+            <button type="button" class="password-toggle" aria-label="Show password" aria-pressed="false" onclick="togglePassword('password')">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                 class="feather feather-eye">
@@ -61,12 +58,31 @@
         </button>
       </form>
 
+      <div class="auth-divider"><span>or continue with</span></div>
+      <button type="button" class="google-button" id="googleSignInBtn">
+        <svg aria-hidden="true" viewBox="0 0 48 48" width="20" height="20"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 3.5 13.22l7.98 6.19C13.37 13.72 18.21 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 37.98 46.98 31.83 46.98 24.55z"/><path fill="#FBBC05" d="M11.48 28.59A14.4 14.4 0 0 1 10.7 24c0-1.59.27-3.13.76-4.59L3.48 13.22A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.57 10.78l8.91-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.44-4.88 2.3-8.18 2.3-5.79 0-10.63-4.22-12.52-9.91l-8.91 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        Continue with Google
+      </button>
+
       <!-- Footer -->
       <div class="auth-footer">
         Don't have an account? <a href="signup.html">Sign up</a>
       </div>
+      </section>
+      <aside class="auth-story">
+        <a class="auth-back" href="index.html">← Back to MyScore</a>
+        <div class="auth-story-content">
+          <span class="auth-story-mark">MS</span>
+          <p class="auth-kicker">Make your next move with confidence</p>
+          <h2>Your academic progress,<br>all in one place.</h2>
+          <p>Check your results, try different score targets, and keep your semester plans close.</p>
+          <div class="story-note"><span>01</span><span>Your marks stay linked to your account.</span></div>
+          <div class="story-note"><span>02</span><span>Pick up your calculations whenever you return.</span></div>
+        </div>
+        <span class="auth-story-footer">MyScore · Student tools</span>
+      </aside>
     </div>
-  </div>
+  </main>
 
   <!-- Firebase SDK -->
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
@@ -75,6 +91,7 @@
 
   <!-- Firebase Config -->
   <script src="./assets/js/firebase-config.js"></script>
+  <script src="./assets/js/auth-common.js"></script>
 
   <!-- Login Script -->
   <script src="./assets/js/login.js"></script>
@@ -83,8 +100,12 @@
       const input = document.getElementById(id);
       if (input.type === 'password') {
         input.type = 'text';
+        input.nextElementSibling.setAttribute('aria-label', 'Hide password');
+        input.nextElementSibling.setAttribute('aria-pressed', 'true');
       } else {
         input.type = 'password';
+        input.nextElementSibling.setAttribute('aria-label', 'Show password');
+        input.nextElementSibling.setAttribute('aria-pressed', 'false');
       }
     }
   </script>

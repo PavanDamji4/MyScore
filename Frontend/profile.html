@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Profile - MyScore</title>
+  <link rel="icon" type="image/png" href="./assets/img/logo.png">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/auth.css">
+  <link rel="stylesheet" href="./assets/css/profile.css">
+</head>
+<body>
+  <main class="profile-page">
+    <a class="profile-back" href="programs.html">← Back to dashboard</a>
+    <section class="profile-card" aria-labelledby="profileTitle">
+      <span class="profile-mark">MS</span>
+      <p class="profile-eyebrow">Account details</p>
+      <h1 id="profileTitle">Your profile</h1>
+      <p class="profile-intro">Keep the name on your account and marksheets up to date.</p>
+      <div id="profileMessage" class="alert" role="status" aria-live="polite" hidden></div>
+      <form id="profileForm">
+        <div class="form-group">
+          <label class="form-label" for="profileName">Name</label>
+          <input class="form-control" id="profileName" name="name" type="text" autocomplete="name" minlength="2" maxlength="80" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="profileEmail">Email</label>
+          <input class="form-control" id="profileEmail" name="email" type="email" readonly>
+        </div>
+        <button class="btn btn-primary btn-block" id="saveProfileBtn" type="submit">Save changes</button>
+      </form>
+      <button class="profile-logout" id="profileLogout" type="button">Sign out</button>
+    </section>
+  </main>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="./assets/js/firebase-config.js"></script>
+  <script src="./assets/js/profile.js"></script>
+</body>
+</html>

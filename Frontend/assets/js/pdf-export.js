@@ -6,7 +6,7 @@ function generatePDF() {
   const doc = new jsPDF('p', 'mm', 'a4'); // Portrait, millimeters, A4
 
   // --- 1. Header (Same as Image) ---
-  doc.setFillColor(45, 154, 140); // Teal color
+  doc.setFillColor(24, 43, 72);
   doc.rect(0, 0, 210, 40, 'F');
 
   doc.setTextColor(255, 255, 255);
@@ -20,18 +20,20 @@ function generatePDF() {
 
   // --- 2. Student Info ---
   const userEmail = localStorage.getItem('userEmail') || 'Student';
+  const userName = localStorage.getItem('userName') || 'Not provided';
   const currentDate = new Date().toLocaleDateString('en-IN');
 
   doc.setTextColor(0, 0, 0);
   doc.setFontSize(11);
-  doc.text(`Student Email: ${userEmail}`, 15, 55);
-  doc.text(`Date: ${currentDate}`, 15, 62);
-  doc.text(`Semester: 6`, 15, 69);
+  doc.text(`Student Name: ${userName}`, 15, 51);
+  doc.text(`Student Email: ${userEmail}`, 15, 58);
+  doc.text(`Date: ${currentDate}`, 15, 65);
+  doc.text('Semester: 6', 15, 72);
 
   // Line separator
-  doc.setDrawColor(45, 154, 140);
+  doc.setDrawColor(57, 117, 220);
   doc.setLineWidth(0.5);
-  doc.line(15, 75, 195, 75);
+  doc.line(15, 78, 195, 78);
 
   // --- 3. Detailed Table ---
 
@@ -130,7 +132,7 @@ function generatePDF() {
 
   // Generate Table
   doc.autoTable({
-    startY: 85,
+    startY: 88,
     head: head,
     body: body,
     theme: 'grid',
@@ -144,13 +146,13 @@ function generatePDF() {
       1: { halign: 'left', cellWidth: 40 }, // Course Title
     },
     headStyles: {
-      fillColor: [45, 154, 140],
+      fillColor: [24, 43, 72],
       textColor: 255,
       fontStyle: 'bold',
       lineWidth: 0.1,
       lineColor: 200
     },
-    margin: { top: 85, left: 10, right: 10 },
+    margin: { top: 88, left: 10, right: 10 },
     didDrawPage: function (data) {
       // Header is drawn manually above
       // Footer
@@ -183,7 +185,7 @@ function generatePDF() {
 
   doc.setFontSize(14);
   doc.setFont(undefined, 'bold');
-  doc.setTextColor(45, 154, 140); // Teal
+  doc.setTextColor(57, 117, 220);
   doc.text(`Percentage: ${percentage}`, 130, finalY + 20);
 
   // Save PDF

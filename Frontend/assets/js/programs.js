@@ -15,7 +15,7 @@
   }
 
   document.getElementById('logoutBtn')?.addEventListener('click', () => {
-    ['userId', 'userEmail', 'token'].forEach((k) => localStorage.removeItem(k));
+    ['userId', 'userEmail', 'userName', 'token'].forEach((k) => localStorage.removeItem(k));
     if (typeof auth !== 'undefined') {
       auth.signOut().finally(() => {
         window.location.href = 'login.html';

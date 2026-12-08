@@ -1066,3 +1066,13 @@ footer {
     background: #ffffff;
   }
 }
+
+.ms3-user .header-link { display: inline-flex; align-items: center; min-height: 40px; padding: .35rem .65rem; border: 1px solid #d2dbea; border-radius: 8px; background: #fff; color: #29446c; }
+.ms3-user .header-link:hover { background: #f4f7fc; border-color: #9eb4d5; }
+.ms3-user a:focus-visible, .ms3-user button:focus-visible, .page-actions button:focus-visible { outline: 3px solid #7ca8f1; outline-offset: 3px; }
+@media (max-width: 720px) {
+  .ms3-user { width: 100%; justify-content: flex-start; flex-wrap: wrap; gap: .45rem; }
+  .ms3-user #studentEmail { width: 100%; }
+  .page-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page-actions > button { justify-content: center; min-height: 44px; }
+}

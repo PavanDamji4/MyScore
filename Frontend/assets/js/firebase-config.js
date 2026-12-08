@@ -15,12 +15,19 @@ firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
 
-// Use the local API while the frontend is served from localhost; deployed builds
-// continue to use the hosted backend.
+// Backend API URL:
+// - Local dev uses http://<localhost|127.0.0.1>:5000/api
+// - Production (Vercel) uses your Railway backend URL. Replace PRODUCTION_API_URL
+//   below with your Railway service URL (e.g. https://myscore-api.up.railway.app/api).
+const PRODUCTION_API_URL = 'https://myscore-backend-production.up.railway.app/api';
+
 const isLocalDevelopment = ['localhost', '127.0.0.1'].includes(window.location.hostname);
-const API_BASE_URL = isLocalDevelopment
-  ? 'http://localhost:5000/api'
-  : 'https://myscore-backend.onrender.com/api';
+const metaApiUrl = document.querySelector('meta[name="myscore-api-url"]')?.getAttribute('content');
+const API_BASE_URL = (
+  window.MYSCORE_API_URL ||
+  metaApiUrl ||
+  (isLocalDevelopment ? `http://${window.location.hostname}:5000/api` : PRODUCTION_API_URL)
+).replace(/\/+$/, '');
 
 console.log('✅ Firebase initialized');
 console.log('✅ API Base URL:', API_BASE_URL);

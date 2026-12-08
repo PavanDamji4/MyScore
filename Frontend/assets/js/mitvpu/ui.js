@@ -12,6 +12,21 @@
   }
 
   document.getElementById('studentEmail').textContent = email;
+  const studentName = localStorage.getItem('userName') || '';
+
+  async function getFreshToken() {
+    const currentUser = await new Promise((resolve) => {
+      let unsubscribe = () => {};
+      unsubscribe = auth.onAuthStateChanged((user) => {
+        unsubscribe();
+        resolve(user);
+      });
+    });
+    if (!currentUser) throw new Error('Your session expired. Please sign in again.');
+    const token = await currentUser.getIdToken(true);
+    localStorage.setItem('token', token);
+    return token;
+  }
 
   const clone = (o) => JSON.parse(JSON.stringify(o));
   const load = (key, fallback) => {
@@ -33,8 +48,11 @@
     );
   }
 
-  let settings = load('mitvpuSettings', clone(defaults));
-  let state = load('mitvpuSem3', defaultState());
+  const stateStorageKey = `mitvpuSem3_${uid}`;
+  const settingsStorageKey = `mitvpuSettings_${uid}`;
+
+  let settings = load(settingsStorageKey, clone(defaults));
+  let state = load(stateStorageKey, defaultState());
   // Normalize legacy saved state for courses where Python moved to single /80 or fixed 15/15
   state = courses.map((c, i) => {
     const prev = state[i] || {};
@@ -79,8 +97,8 @@
   const n = (v) => (v == null ? '—' : Number(v).toFixed(2).replace(/\.00$/, ''));
 
   function saveLocal() {
-    localStorage.setItem('mitvpuSem3', JSON.stringify(state));
-    localStorage.setItem('mitvpuSettings', JSON.stringify(settings));
+    localStorage.setItem(stateStorageKey, JSON.stringify(state));
+    localStorage.setItem(settingsStorageKey, JSON.stringify(settings));
   }
 
   function liveResults() {
@@ -575,11 +593,24 @@
     })
   );
 
-  $('#courseList').addEventListener('input', (e) => {
-    const el = e.target;
+  function handleCourseEdit(el) {
     const i = Number(el.dataset.course);
     if (!Number.isInteger(i) || !el.dataset.key) return;
     state[i][el.dataset.key] = el.value;
+
+    // When DLCA minor scales change, update the Project input max & label in place without rebuilding the DOM
+    if (el.tagName === 'SELECT' && courses[i]?.allowScaleSelect) {
+      const s1 = Number(state[i].scale1 ?? 15);
+      const s2 = Number(state[i].scale2 ?? 15);
+      const projectMax = Math.max(0, E.theoryProjectMax(s1, s2));
+      const row = document.querySelector(`tr[data-course-row="${i}"]`);
+      const projectInput = row?.querySelector('input[data-key="project"]');
+      if (projectInput) {
+        projectInput.max = String(projectMax);
+        const outOf = projectInput.parentElement?.querySelector('.out-of');
+        if (outOf) outOf.textContent = `/ ${n(projectMax)}`;
+      }
+    }
 
     const results = liveResults();
     updateRowOutputs(i, results[i]);
@@ -588,16 +619,10 @@
     renderMath();
     saveLocal();
     scheduleSave();
-  });
+  }
 
-  $('#courseList').addEventListener('change', (e) => {
-    const el = e.target;
-    const i = Number(el.dataset.course);
-    if (!Number.isInteger(i) || !el.dataset.key) return;
-    state[i][el.dataset.key] = el.value;
-    renderAll();
-    scheduleSave();
-  });
+  $('#courseList').addEventListener('input', (e) => handleCourseEdit(e.target));
+  $('#courseList').addEventListener('change', (e) => handleCourseEdit(e.target));
 
   $('#plannerContent').addEventListener('click', (e) => {
     const btn = e.target.closest('.preset-btn');
@@ -675,10 +700,8 @@
     const rs = liveResults();
     const sgpaVal = E.liveSgpa(rs, courses);
     const pts = E.liveCreditPoints(rs, courses);
-    const token = localStorage.getItem('token');
-    if (!token) return;
-
     try {
+      const token = await getFreshToken();
       const resp = await fetch(`${API_BASE_URL}/calculator/save`, {
         method: 'POST',
         headers: {
@@ -727,23 +750,32 @@
   }
 
   $('#loadBtn').addEventListener('click', async () => {
+    const button = $('#loadBtn');
+    const originalContent = button.innerHTML;
+    button.disabled = true;
+    button.textContent = 'Loading…';
     try {
-      const resp = await fetch(`${API_BASE_URL}/calculator/history/${encodeURIComponent(uid)}`, {
-        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+      const token = await getFreshToken();
+      const resp = await fetch(`${API_BASE_URL}/calculator/latest/mitvpu-btech-it-le/3`, {
+        headers: { Authorization: `Bearer ${token}` }
       });
-      if (!resp.ok) throw new Error('Could not load saved history.');
       const data = await resp.json();
-      const last = (data.calculations || []).find(
-        (x) => x.program === 'mitvpu-btech-it-le' && Number(x.semester) === 3
-      );
+      if (!resp.ok) throw new Error(data.message || 'Could not load saved history.');
+      const last = data.calculation;
       if (!last) throw new Error('No saved MIT-VPU Semester 3 record found.');
-      const loaded = last.inputState || last.subjects.map((s) => s.input);
+      const loaded = Array.isArray(last.inputState)
+        ? last.inputState
+        : (last.subjects || []).map((subject) => subject.input);
+      if (!loaded.length) throw new Error('This saved record has no marks to restore.');
       state = courses.map((c, i) => loaded[i] || defaultState()[i]);
       if (last.settings) settings = last.settings;
       renderAll();
       $('#notice').textContent = 'Loaded your latest saved Semester 3 record.';
     } catch (err) {
       $('#notice').textContent = err.message;
+    } finally {
+      button.disabled = false;
+      button.innerHTML = originalContent;
     }
   });
 
@@ -773,16 +805,17 @@
 
     doc.setTextColor(15, 23, 42);
     doc.setFontSize(10);
-    doc.text(`Student Email: ${email}`, 14, 48);
-    doc.text(`Date: ${currentDate}`, 14, 54);
-    doc.text('Total Credits: 23   |   Assessment: CIA + ESA', 14, 60);
+    doc.text(`Student Name: ${studentName || 'Not provided'}`, 14, 47);
+    doc.text(`Student Email: ${email}`, 14, 53);
+    doc.text(`Date: ${currentDate}`, 14, 59);
+    doc.text('Total Credits: 23   |   Assessment: CIA + ESA', 14, 65);
 
     doc.setDrawColor(59, 130, 246);
     doc.setLineWidth(0.5);
-    doc.line(14, 65, 196, 65);
+    doc.line(14, 70, 196, 70);
 
     doc.autoTable({
-      startY: 70,
+      startY: 75,
       head: [['Code', 'Course', 'Wt', 'Cr', 'CIA', 'ESA (Scaled)', 'Total / 100', 'Grade', 'Pt', 'Cr-Pts']],
       body: courses.map((c, i) => {
         const r = rs[i];
@@ -844,7 +877,7 @@
   });
 
   $('#logoutBtn').addEventListener('click', () => {
-    ['userId', 'userEmail', 'token'].forEach((k) => localStorage.removeItem(k));
+    ['userId', 'userEmail', 'userName', 'token'].forEach((k) => localStorage.removeItem(k));
     if (typeof auth !== 'undefined') {
       auth.signOut().finally(() => {
         window.location.href = 'login.html';

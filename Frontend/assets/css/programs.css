@@ -420,3 +420,11 @@ body { background: #f4f6fa; }
     grid-template-columns: 1fr;
   }
 }
+
+.workspace-profile { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: .4rem .75rem; border: 1px solid #d8e1ef; border-radius: 8px; background: #fff; color: #29446c; font-weight: 650; }
+.workspace-profile:hover { border-color: #9eb4d5; background: #f7f9fc; }
+.dashboard-header a:focus-visible, .dashboard-header button:focus-visible { outline: 3px solid #7ca8f1; outline-offset: 3px; }
+@media (max-width: 640px) {
+  .user-info { align-items: center; }
+  .user-email { max-width: calc(100vw - 2rem); }
+}

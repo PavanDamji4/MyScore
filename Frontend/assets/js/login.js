@@ -43,9 +43,9 @@ loginForm.addEventListener('submit', async (e) => {
       body: JSON.stringify({ email, password })
     });
 
-    const data = await response.json();
+    const data = await response.json().catch(() => ({}));
 
-    if (data.success) {
+    if (response.ok && data.success) {
       // Sign in with custom token to establish Firebase session
       const userCredential = await auth.signInWithCustomToken(data.token);
 
@@ -55,6 +55,7 @@ loginForm.addEventListener('submit', async (e) => {
       // Store user data in localStorage
       localStorage.setItem('userId', data.userId);
       localStorage.setItem('userEmail', data.email);
+      localStorage.setItem('userName', data.name || '');
       localStorage.setItem('token', idToken); // Store ID token, NOT custom token
 
       showAlert('Login successful! Redirecting...', 'success');

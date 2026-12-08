@@ -18,6 +18,20 @@ const logoutBtn = document.getElementById('logoutBtn');
 // Constants
 const TOTAL_MAX_MARKS = 850;
 
+async function getFreshAuthToken() {
+  const currentUser = await new Promise((resolve) => {
+    let unsubscribe = () => {};
+    unsubscribe = auth.onAuthStateChanged((user) => {
+      unsubscribe();
+      resolve(user);
+    });
+  });
+  if (!currentUser) throw new Error('Your session expired. Please sign in again.');
+  const token = await currentUser.getIdToken(true);
+  localStorage.setItem('token', token);
+  return token;
+}
+
 // Calculate subject total for a row
 function calculateSubjectTotal(row) {
   const rowInputs = row.querySelectorAll('.marks-input');
@@ -103,7 +117,7 @@ backBtn.addEventListener('click', () => {
 
 // Logout
 logoutBtn.addEventListener('click', () => {
-  localStorage.clear();
+  ['userId', 'userEmail', 'userName', 'token'].forEach((key) => localStorage.removeItem(key));
   auth.signOut().then(() => {
     window.location.href = 'login.html';
   });
@@ -118,6 +132,7 @@ function autoSave() {
 
     if (grandTotal > 0) {
       try {
+        const token = await getFreshAuthToken();
         // Collect all marks data
         const subjects = [];
         document.querySelectorAll('tbody tr').forEach(row => {
@@ -141,9 +156,10 @@ function autoSave() {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${localStorage.getItem('token')}`
+            'Authorization': `Bearer ${token}`
           },
           body: JSON.stringify({
+            program: 'msbte-diploma',
             semester: 6,
             subjects: subjects,
             totalObtained: grandTotal,
@@ -160,6 +176,39 @@ function autoSave() {
     }
   }, 2000); // Save 2 seconds after user stops typing
 }
+
+document.getElementById('loadSavedBtn')?.addEventListener('click', async (event) => {
+  const button = event.currentTarget;
+  const originalContent = button.innerHTML;
+  button.disabled = true;
+  button.textContent = 'Loading…';
+  try {
+    const token = await getFreshAuthToken();
+    const response = await fetch(`${API_BASE_URL}/calculator/latest/msbte-diploma/6`, {
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.message || 'Could not load saved marks.');
+    const saved = data.calculation;
+    if (!saved || !Array.isArray(saved.subjects)) throw new Error('No saved Semester 6 marks were found.');
+
+    const rows = document.querySelectorAll('tbody tr');
+    saved.subjects.forEach((subject, index) => {
+      const rowInputs = rows[index]?.querySelectorAll('.marks-input');
+      const marks = Array.isArray(subject.marks) ? subject.marks : [];
+      rowInputs?.forEach((input, markIndex) => {
+        input.value = marks[markIndex] ?? '';
+      });
+    });
+    calculateGrandTotal();
+    document.getElementById('calculatorNotice').textContent = 'Your latest saved Semester 6 marks are loaded.';
+  } catch (error) {
+    document.getElementById('calculatorNotice').textContent = error.message;
+  } finally {
+    button.disabled = false;
+    button.innerHTML = originalContent;
+  }
+});
 
 // PDF Export button click
 const pdfBtn = document.getElementById('pdfBtn');

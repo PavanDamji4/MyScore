@@ -1,5 +1,6 @@
 // Get form elements
 const signupForm = document.getElementById('signupForm');
+const nameInput = document.getElementById('name');
 const emailInput = document.getElementById('email');
 const passwordInput = document.getElementById('password');
 const confirmPasswordInput = document.getElementById('confirmPassword');
@@ -22,13 +23,19 @@ function showAlert(message, type) {
 signupForm.addEventListener('submit', async (e) => {
   e.preventDefault();
 
+  const name = nameInput.value.trim();
   const email = emailInput.value.trim();
   const password = passwordInput.value;
   const confirmPassword = confirmPasswordInput.value;
 
   // Validation
-  if (!email || !password || !confirmPassword) {
+  if (!name || !email || !password || !confirmPassword) {
     showAlert('Please fill in all fields', 'error');
+    return;
+  }
+
+  if (name.length < 2 || name.length > 80) {
+    showAlert('Enter a name between 2 and 80 characters.', 'error');
     return;
   }
 
@@ -53,12 +60,12 @@ signupForm.addEventListener('submit', async (e) => {
       headers: {
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify({ email, password })
+      body: JSON.stringify({ name, email, password })
     });
 
-    const data = await response.json();
+    const data = await response.json().catch(() => ({}));
 
-    if (data.success) {
+    if (response.ok && data.success) {
       showAlert('Account created successfully! Redirecting to login...', 'success');
 
       // Redirect to login after 2 seconds
