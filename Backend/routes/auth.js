@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { admin, db, auth } = require('../config/firebase');
+const verifyToken = require('../middleware/authMiddleware');
 const https = require('https');
 
 // Helper: verify password via Firebase Auth REST API
@@ -41,14 +42,19 @@ function verifyPassword(email, password, apiKey) {
 // Signup Route
 router.post('/signup', async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { name, email, password } = req.body;
+    const normalizedName = typeof name === 'string' ? name.trim() : '';
 
     // Validation
-    if (!email || !password) {
+    if (!normalizedName || !email || !password) {
       return res.status(400).json({
         success: false,
-        message: 'Email and password are required'
+        message: 'Name, email, and password are required'
       });
+    }
+
+    if (normalizedName.length < 2 || normalizedName.length > 80) {
+      return res.status(400).json({ success: false, message: 'Name must be between 2 and 80 characters' });
     }
 
     if (password.length < 6) {
@@ -61,13 +67,16 @@ router.post('/signup', async (req, res) => {
     // Create user in Firebase Auth
     const userRecord = await auth.createUser({
       email: email,
-      password: password
+      password: password,
+      displayName: normalizedName
     });
 
     // Store user data in Firestore
     console.log(`📝 Attempting to store user ${userRecord.uid} in Firestore...`);
     try {
       await db.collection('users').doc(userRecord.uid).set({
+        name: normalizedName,
+        displayName: normalizedName,
         email: email,
         createdAt: admin.firestore.FieldValue.serverTimestamp(),
         lastLogin: null
@@ -156,6 +165,8 @@ router.post('/login', async (req, res) => {
 
     // Get full user record
     const userRecord = await auth.getUserByEmail(email);
+    const profile = await db.collection('users').doc(userRecord.uid).get();
+    const name = profile.data()?.name || userRecord.displayName || '';
 
     // Create custom token for Firebase client SDK
     const customToken = await auth.createCustomToken(userRecord.uid);
@@ -174,7 +185,8 @@ router.post('/login', async (req, res) => {
       message: 'Login successful',
       token: customToken,
       userId: userRecord.uid,
-      email: userRecord.email
+      email: userRecord.email,
+      name
     });
 
   } catch (error) {
@@ -192,6 +204,79 @@ router.post('/login', async (req, res) => {
       message: 'Error logging in',
       error: error.message
     });
+  }
+});
+
+// Establish a server-side profile for users authenticated with Firebase providers.
+router.post('/google-session', verifyToken, async (req, res) => {
+  try {
+    const userRef = db.collection('users').doc(req.user.uid);
+    const snapshot = await userRef.get();
+    const existing = snapshot.exists ? snapshot.data() || {} : {};
+    const googleName = String(req.user.name || req.body.name || '').trim().slice(0, 80);
+    const resolvedName = existing.name || googleName;
+    const profile = {
+      email: req.user.email || existing.email || '',
+      lastLogin: admin.firestore.FieldValue.serverTimestamp()
+    };
+
+    if (!existing.name && resolvedName) {
+      profile.name = resolvedName;
+      profile.displayName = resolvedName;
+    }
+    if (!snapshot.exists) {
+      profile.createdAt = admin.firestore.FieldValue.serverTimestamp();
+    }
+
+    await userRef.set(profile, { merge: true });
+    res.json({ success: true, userId: req.user.uid, email: profile.email, name: resolvedName });
+  } catch (error) {
+    console.error('Google profile sync error:', error);
+    res.status(500).json({ success: false, message: 'Could not prepare your account. Please try again.' });
+  }
+});
+
+router.get('/profile', verifyToken, async (req, res) => {
+  try {
+    const [userRecord, snapshot] = await Promise.all([
+      auth.getUser(req.user.uid),
+      db.collection('users').doc(req.user.uid).get()
+    ]);
+    const profile = snapshot.data() || {};
+    res.json({
+      success: true,
+      profile: {
+        name: profile.name || userRecord.displayName || req.user.name || '',
+        email: userRecord.email || req.user.email || ''
+      }
+    });
+  } catch (error) {
+    console.error('Profile fetch error:', error);
+    res.status(500).json({ success: false, message: 'Could not load your profile.' });
+  }
+});
+
+router.put('/profile', verifyToken, async (req, res) => {
+  try {
+    const name = typeof req.body.name === 'string' ? req.body.name.trim() : '';
+    if (name.length < 2 || name.length > 80) {
+      return res.status(400).json({ success: false, message: 'Name must be between 2 and 80 characters' });
+    }
+
+    await Promise.all([
+      auth.updateUser(req.user.uid, { displayName: name }),
+      db.collection('users').doc(req.user.uid).set({
+        name,
+        displayName: name,
+        email: req.user.email || '',
+        updatedAt: admin.firestore.FieldValue.serverTimestamp()
+      }, { merge: true })
+    ]);
+
+    res.json({ success: true, profile: { name, email: req.user.email || '' } });
+  } catch (error) {
+    console.error('Profile update error:', error);
+    res.status(500).json({ success: false, message: 'Could not update your name. Please try again.' });
   }
 });
 

@@ -15,24 +15,31 @@ if (missingVars.length > 0) {
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// CORS Configuration - Allow Vercel frontend
+// CORS Configuration - Allow local dev, Vercel frontend, and configured FRONTEND_URL(s)
+const configuredOrigins = (process.env.FRONTEND_URL || '')
+  .split(',')
+  .map((url) => url.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
 const allowedOrigins = [
   'http://localhost:5500',
   'http://127.0.0.1:5500',
-  'https://myscore-sandy.vercel.app', // Frontend URL (no trailing slash)
-  process.env.FRONTEND_URL
-].filter(Boolean);
+  'https://myscore-sandy.vercel.app',
+  ...configuredOrigins
+];
 
 app.use(cors({
   origin: function(origin, callback) {
-    // Allow requests with no origin (mobile apps, Postman, etc.)
+    // Allow requests with no origin (mobile apps, Postman, Railway healthchecks, etc.)
     if (!origin) return callback(null, true);
-    
-    const isLocalFrontend = /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin);
-    if (allowedOrigins.indexOf(origin) === -1 && !isLocalFrontend && !origin.includes('vercel.app')) {
-      return callback(new Error('CORS policy violation'), false);
+
+    const normalizedOrigin = origin.replace(/\/+$/, '');
+    const isLocalFrontend = /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(normalizedOrigin);
+    const isVercelPreview = /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(normalizedOrigin);
+    if (allowedOrigins.includes(normalizedOrigin) || isLocalFrontend || isVercelPreview) {
+      return callback(null, true);
     }
-    return callback(null, true);
+    return callback(new Error('CORS policy violation'), false);
   },
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
@@ -43,14 +50,18 @@ app.use(cors({
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
-// Health check route
+// Health check routes (Railway / uptime monitors)
 app.get('/', (req, res) => {
-  res.json({ 
+  res.json({
     message: '✅ MyScore API is running!',
     status: 'success',
     timestamp: new Date().toISOString(),
     environment: process.env.NODE_ENV || 'development'
   });
+});
+
+app.get('/health', (req, res) => {
+  res.status(200).json({ ok: true, status: 'healthy' });
 });
 
 // API status route
