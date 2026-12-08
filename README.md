@@ -69,8 +69,7 @@ MyScore/
 │   ├── mitvpu-sem3.html            # MIT-VPU Semester 3 calculator
 │   ├── profile.html                # Student profile editor
 │   ├── admin-login.html & admin-dashboard.html
-│   ├── server.js                   # Local static server (default port 5500)
-│   └── vercel.json                 # Vercel clean URL config
+│   └── vercel.json                 # Vercel static clean URL config
 ├── tests/
 │   └── mitvpu-engine.test.js       # Unit tests for MIT-VPU calculation engine
 ├── dev.js                          # Local dev launcher (starts Backend + Frontend)
