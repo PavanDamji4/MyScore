@@ -1,0 +1,11 @@
+{
+  "name": "myscore",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MyScore development launcher",
+  "scripts": {
+    "dev": "node dev.js",
+    "start": "node dev.js",
+    "test": "node --test"
+  }
+}
