@@ -16,7 +16,9 @@ const backBtn = document.getElementById('backBtn');
 const logoutBtn = document.getElementById('logoutBtn');
 
 // Constants
-const TOTAL_MAX_MARKS = 850;
+const CALCULATOR_PAGE = document.body.dataset;
+const CALCULATOR_SEMESTER = Number(CALCULATOR_PAGE.semester || 6);
+const TOTAL_MAX_MARKS = Number(CALCULATOR_PAGE.totalMax || 850);
 
 async function getFreshAuthToken() {
   const currentUser = await new Promise((resolve) => {
@@ -160,7 +162,7 @@ function autoSave() {
           },
           body: JSON.stringify({
             program: 'msbte-diploma',
-            semester: 6,
+            semester: CALCULATOR_SEMESTER,
             subjects: subjects,
             totalObtained: grandTotal,
             totalMax: TOTAL_MAX_MARKS,
@@ -184,13 +186,13 @@ document.getElementById('loadSavedBtn')?.addEventListener('click', async (event)
   button.textContent = 'Loading…';
   try {
     const token = await getFreshAuthToken();
-    const response = await fetch(`${API_BASE_URL}/calculator/latest/msbte-diploma/6`, {
+    const response = await fetch(`${API_BASE_URL}/calculator/latest/msbte-diploma/${CALCULATOR_SEMESTER}`, {
       headers: { Authorization: `Bearer ${token}` }
     });
     const data = await response.json();
     if (!response.ok) throw new Error(data.message || 'Could not load saved marks.');
     const saved = data.calculation;
-    if (!saved || !Array.isArray(saved.subjects)) throw new Error('No saved Semester 6 marks were found.');
+    if (!saved || !Array.isArray(saved.subjects)) throw new Error(`No saved Semester ${CALCULATOR_SEMESTER} marks were found.`);
 
     const rows = document.querySelectorAll('tbody tr');
     saved.subjects.forEach((subject, index) => {
@@ -201,7 +203,7 @@ document.getElementById('loadSavedBtn')?.addEventListener('click', async (event)
       });
     });
     calculateGrandTotal();
-    document.getElementById('calculatorNotice').textContent = 'Your latest saved Semester 6 marks are loaded.';
+    document.getElementById('calculatorNotice').textContent = `Your latest saved Semester ${CALCULATOR_SEMESTER} marks are loaded.`;
   } catch (error) {
     document.getElementById('calculatorNotice').textContent = error.message;
   } finally {

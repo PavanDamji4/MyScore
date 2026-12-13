@@ -2,6 +2,9 @@
 // Requires: jsPDF and jsPDF-AutoTable
 
 function generatePDF() {
+  const semester = Number(document.body.dataset.semester || 6);
+  const totalMax = Number(document.body.dataset.totalMax || 850);
+  const tableHeaders = Array.from(document.querySelectorAll('.calculator-table thead tr:first-child th'));
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF('p', 'mm', 'a4'); // Portrait, millimeters, A4
 
@@ -16,7 +19,7 @@ function generatePDF() {
 
   doc.setFontSize(12);
   doc.setFont(undefined, 'normal');
-  doc.text('MSBTE Diploma Percentage Calculator', 105, 30, { align: 'center' });
+  doc.text(`MSBTE Diploma · Semester ${semester} Percentage Calculator`, 105, 30, { align: 'center' });
 
   // --- 2. Student Info ---
   const userEmail = localStorage.getItem('userEmail') || 'Student';
@@ -28,7 +31,7 @@ function generatePDF() {
   doc.text(`Student Name: ${userName}`, 15, 51);
   doc.text(`Student Email: ${userEmail}`, 15, 58);
   doc.text(`Date: ${currentDate}`, 15, 65);
-  doc.text('Semester: 6', 15, 72);
+  doc.text(`Semester: ${semester}`, 15, 72);
 
   // Line separator
   doc.setDrawColor(57, 117, 220);
@@ -44,8 +47,8 @@ function generatePDF() {
       { content: 'Course Title', rowSpan: 2, styles: { valign: 'middle', halign: 'left' } },
       { content: 'Abbr', rowSpan: 2, styles: { valign: 'middle', halign: 'center' } },
       { content: 'Code', rowSpan: 2, styles: { valign: 'middle', halign: 'center' } },
-      { content: 'Theory (Final)', colSpan: 2, styles: { halign: 'center' } },
-      { content: 'Theory (UT)', colSpan: 2, styles: { halign: 'center' } },
+      { content: tableHeaders[4]?.textContent.trim() || 'Theory (Final)', colSpan: 2, styles: { halign: 'center' } },
+      { content: tableHeaders[5]?.textContent.trim() || 'Theory (UT)', colSpan: 2, styles: { halign: 'center' } },
       { content: 'Practical (FA-PR)', colSpan: 2, styles: { halign: 'center' } },
       { content: 'Practical (SA-PR)', colSpan: 2, styles: { halign: 'center' } },
       { content: 'SLA', colSpan: 2, styles: { halign: 'center' } },
@@ -181,7 +184,7 @@ function generatePDF() {
 
   doc.setFontSize(12);
   doc.setFont(undefined, 'normal');
-  doc.text(`Total Marks Obtained: ${totalObtained} / 850`, 25, finalY + 20);
+  doc.text(`Total Marks Obtained: ${totalObtained} / ${totalMax}`, 25, finalY + 20);
 
   doc.setFontSize(14);
   doc.setFont(undefined, 'bold');
@@ -189,5 +192,5 @@ function generatePDF() {
   doc.text(`Percentage: ${percentage}`, 130, finalY + 20);
 
   // Save PDF
-  doc.save(`MyScore_Semester6_${currentDate.replace(/\//g, '-')}.pdf`);
+  doc.save(`MyScore_Semester${semester}_${currentDate.replace(/\//g, '-')}.pdf`);
 }

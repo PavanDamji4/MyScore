@@ -61,23 +61,23 @@
         </div>
         <a href="mitvpu-sem3.html" class="summary-cta">Open Semester 3 Calculator →</a>`
       : `<div>
-          <span class="banner-eyebrow">Active Track · Semester 6 Ready</span>
-          <h2>MSBTE Diploma · 850 Maximum Marks</h2>
-          <p>7 subjects including Management, Emerging Trends, Software Testing, Client Side Scripting, MAD, Capstone Project, and Elective.</p>
+          <span class="banner-eyebrow">Active Tracks · Semesters 3 &amp; 6 Ready</span>
+          <h2>MSBTE Diploma · Two calculators available</h2>
+          <p>Choose Semester 3 (20 credits, 850 marks) or Semester 6 (850 marks) to enter marks, save your work, and export a PDF.</p>
         </div>
-        <a href="calculator-sem6.html" class="summary-cta">Open Semester 6 Calculator →</a>`;
+        <a href="calculator-sem3.html" class="summary-cta">Open Semester 3 Calculator →</a>`;
   }
 
   const fromSem = isMit ? 3 : 1;
   const toSem = isMit ? 8 : 6;
 
   for (let sem = fromSem; sem <= toSem; sem++) {
-    const active = isMit ? sem === 3 : sem === 6;
+    const active = isMit ? sem === 3 : [3, 6].includes(sem);
     const card = document.createElement(active ? 'a' : 'div');
     card.className = `semester-card ${active ? 'active' : 'disabled'}`;
 
     if (active) {
-      card.href = isMit ? 'mitvpu-sem3.html' : 'calculator-sem6.html';
+      card.href = isMit ? 'mitvpu-sem3.html' : `calculator-sem${sem}.html`;
     } else {
       card.setAttribute('aria-disabled', 'true');
     }
@@ -85,7 +85,7 @@
     const detailText = active
       ? isMit
         ? '9 Subjects · 23 Credits · CGPA'
-        : '7 Subjects · 850 Marks · %'
+        : sem === 3 ? '6 Subjects · 20 Credits · 850 Marks' : '7 Subjects · 850 Marks · %'
       : 'Not available yet';
 
     card.innerHTML = `
@@ -116,7 +116,7 @@
         </article>`
       : `<article class="info-card">
           <h3>MSBTE Weightage</h3>
-          <p>Enter Theory Final (70), Unit Test (30), Practical FA/SA, and SLA marks for instant totals.</p>
+          <p>Semester 3 follows the MSBTE K Scheme: FA-TH, SA-TH, FA-PR, SA-PR and SLA weightages.</p>
         </article>
         <article class="info-card">
           <h3>Auto-Save &amp; Print</h3>
@@ -124,7 +124,7 @@
         </article>
         <article class="info-card">
           <h3>PDF Marksheet</h3>
-          <p>Export a formatted A4 PDF summary of all 7 Semester 6 subjects and final percentage.</p>
+          <p>Export a formatted A4 PDF summary for the selected semester, with your name and course marks.</p>
         </article>`;
   }
 })();
