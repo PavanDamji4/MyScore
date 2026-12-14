@@ -11,57 +11,69 @@
 </head>
 
 <body>
-  <div class="auth-container">
-    <div class="auth-box">
-      <!-- Logo -->
-      <div class="auth-logo">
-        <a href="index.html" aria-label="MyScore Home">
-          <span class="ms-logo-badge ms-logo-lg">
-            <img src="./assets/img/logo.png" alt="MyScore Logo">
-          </span>
-        </a>
-      </div>
+  <main class="auth-container auth-page-login">
+    <div class="auth-shell">
+      <section class="auth-box" aria-labelledby="adminAuthTitle">
+        <a class="auth-back auth-back-mobile" href="index.html">← Back to MyScore</a>
 
-      <!-- Title -->
-      <h1 class="auth-title">Admin Access</h1>
-      <p class="auth-subtitle">Sign in to admin dashboard</p>
-
-      <!-- Alert (Hidden by default) -->
-      <div id="alert" class="alert" style="display: none;"></div>
-
-      <!-- Admin Login Form -->
-      <form id="adminLoginForm" class="auth-form">
-        <div class="form-group">
-          <label class="form-label">Admin Email</label>
-          <input type="email" id="email" class="form-control" placeholder="admin@myscore.com" required>
+        <div class="auth-logo">
+          <a href="index.html" aria-label="MyScore Home">
+            <span class="ms-logo-badge ms-logo-lg">
+              <img src="./assets/img/logo.png" alt="MyScore Logo">
+            </span>
+          </a>
         </div>
 
-        <div class="form-group">
-          <label class="form-label">Password</label>
-          <div class="password-group">
-            <input type="password" id="password" class="form-control" placeholder="••••••••" required>
-            <button type="button" class="password-toggle" onclick="togglePassword('password')">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                class="feather feather-eye">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                <circle cx="12" cy="12" r="3"></circle>
-              </svg>
-            </button>
+        <h1 class="auth-title" id="adminAuthTitle">Admin Portal</h1>
+        <p class="auth-subtitle">Sign in with administrator credentials to view user analytics and activity.</p>
+
+        <div id="alert" class="alert" style="display: none;"></div>
+
+        <form id="adminLoginForm" class="auth-form">
+          <div class="form-group">
+            <label class="form-label" for="email">Admin Email</label>
+            <input type="email" id="email" class="form-control" placeholder="admin@myscore.com" autocomplete="username" required>
           </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <div class="password-group">
+              <input type="password" id="password" class="form-control" placeholder="••••••••" autocomplete="current-password" required>
+              <button type="button" class="password-toggle" aria-label="Show password" aria-pressed="false" onclick="togglePassword('password')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  class="feather feather-eye">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="loginBtn">
+            Sign In to Dashboard
+          </button>
+        </form>
+
+        <div class="auth-footer">
+          Student account? <a href="login.html">Go to Student Login</a>
         </div>
+      </section>
 
-        <button type="submit" class="btn btn-primary btn-block" id="loginBtn">
-          Sign In as Admin
-        </button>
-      </form>
-
-      <!-- Footer -->
-      <div class="auth-footer">
-        <a href="index.html">← Back to Home</a>
-      </div>
+      <aside class="auth-story">
+        <a class="auth-back" href="index.html">← Back to MyScore</a>
+        <div class="auth-story-content">
+          <span class="auth-story-mark">MS</span>
+          <p class="auth-kicker">Administration &amp; Insights</p>
+          <h2>Understand how students use MyScore.</h2>
+          <p>Monitor signups, recent login behavior, active retention, and program usage across MSBTE and MIT-VPU.</p>
+          <div class="story-note"><span>01</span><span>Sort users by recent login, inactivity, or saved marksheets.</span></div>
+          <div class="story-note"><span>02</span><span>Track real-time monthly growth and program adoption.</span></div>
+        </div>
+        <span class="auth-story-footer">MyScore · Protected Admin Console</span>
+      </aside>
     </div>
-  </div>
+  </main>
 
   <!-- Firebase SDK -->
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
@@ -78,8 +90,12 @@
       const input = document.getElementById(id);
       if (input.type === 'password') {
         input.type = 'text';
+        input.nextElementSibling.setAttribute('aria-label', 'Hide password');
+        input.nextElementSibling.setAttribute('aria-pressed', 'true');
       } else {
         input.type = 'password';
+        input.nextElementSibling.setAttribute('aria-label', 'Show password');
+        input.nextElementSibling.setAttribute('aria-pressed', 'false');
       }
     }
   </script>

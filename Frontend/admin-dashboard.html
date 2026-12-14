@@ -13,90 +13,162 @@
 <body>
   <div class="admin-container">
     <!-- Header -->
-    <div class="admin-header">
+    <header class="admin-header">
       <div class="brand-logo">
-        <span class="ms-logo-badge" style="width:34px;height:34px;border-radius:8px;">
+        <span class="ms-logo-badge" style="width:36px;height:36px;border-radius:9px;">
           <img src="./assets/img/logo.png" alt="MyScore Logo">
         </span>
-        <span>MyScore Admin</span>
+        <div>
+          <span class="brand-title">MyScore Admin</span>
+          <small class="brand-sub" id="adminEmailLabel">Administrator</small>
+        </div>
       </div>
       <div class="admin-controls">
-        <button class="btn btn-secondary btn-sm" id="refreshBtn">Refresh Data</button>
-        <button class="btn btn-danger btn-sm" id="logoutBtn">Logout</button>
+        <button class="btn btn-secondary btn-sm" id="refreshBtn" type="button">Refresh Data</button>
+        <button class="btn btn-secondary btn-sm" id="exportCsvBtn" type="button">Export CSV</button>
+        <button class="btn btn-danger btn-sm" id="logoutBtn" type="button">Logout</button>
       </div>
-    </div>
+    </header>
 
-    <div class="dashboard-container">
+    <main class="dashboard-container">
       <div class="section-header">
         <div>
+          <span class="eyebrow">Behavior &amp; Growth Console</span>
           <h1 class="section-title">Dashboard Overview</h1>
-          <p>Welcome back, Administrator.</p>
+          <p class="section-sub">Track signups, recent login behavior, active retention, and program adoption.</p>
         </div>
+        <span class="last-updated" id="lastUpdatedLabel">Loading...</span>
       </div>
+
+      <div id="adminNotice" class="alert alert-error" style="display: none;"></div>
 
       <!-- Stats Cards -->
-      <div class="stats-grid">
-        <div class="stat-card">
+      <section class="stats-grid" aria-label="Key metrics">
+        <article class="stat-card">
           <div class="stat-label">Total Users</div>
           <div class="stat-value" id="totalUsers">0</div>
-        </div>
+          <div class="stat-meta" id="neverLoggedInMeta">— never logged in</div>
+        </article>
 
-        <div class="stat-card">
-          <div class="stat-label">New This Month</div>
-          <div class="stat-value" id="newThisMonth">0</div>
-        </div>
+        <article class="stat-card stat-card-highlight">
+          <div class="stat-label">Active Today (24h)</div>
+          <div class="stat-value" id="activeToday">0</div>
+          <div class="stat-meta" id="active7DaysMeta">0 active in last 7 days</div>
+        </article>
 
-        <div class="stat-card">
+        <article class="stat-card">
           <div class="stat-label">New This Week</div>
           <div class="stat-value" id="newThisWeek">0</div>
-        </div>
-      </div>
+          <div class="stat-meta">Since Sunday</div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-label">New This Month</div>
+          <div class="stat-value" id="newThisMonth">0</div>
+          <div class="stat-meta">Current calendar month</div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-label">Saved Marksheets</div>
+          <div class="stat-value" id="totalCalculations">0</div>
+          <div class="stat-meta" id="programSplitMeta">MIT-VPU &amp; MSBTE</div>
+        </article>
+      </section>
 
       <!-- Charts Section -->
-      <div class="charts-grid">
+      <section class="charts-grid" aria-label="Usage charts">
         <div class="chart-card">
-          <h3 class="chart-title">User Registration Growth</h3>
-          <div class="chart-container" style="position: relative; height: 300px; width:100%">
+          <div class="chart-head">
+            <h3 class="chart-title">Monthly Signups (Last 6 Months)</h3>
+            <span class="chart-badge">Real Firestore Data</span>
+          </div>
+          <div class="chart-container">
             <canvas id="userGrowthChart"></canvas>
           </div>
         </div>
 
         <div class="chart-card">
-          <h3 class="chart-title">Semester Distribution</h3>
-          <div class="chart-container" style="position: relative; height: 300px; width:100%">
+          <div class="chart-head">
+            <h3 class="chart-title">Program Activity</h3>
+            <span class="chart-badge">Saved Calculations</span>
+          </div>
+          <div class="chart-container">
             <canvas id="semesterUsageChart"></canvas>
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- Users Table -->
-      <div class="table-card users-section">
-        <div class="section-header"
-          style="padding: 1.5rem; margin-bottom: 0; border-bottom: 1px solid var(--border-color);">
-          <h3 class="chart-title" style="margin: 0;">Recent Users</h3>
+      <!-- Users Behavior Table -->
+      <section class="table-card users-section" aria-label="User activity table">
+        <div class="table-toolbar">
+          <div>
+            <h3 class="chart-title" style="margin: 0;">User Behavior &amp; Recent Logins</h3>
+            <p class="table-count" id="tableCountLabel">Showing 0 users</p>
+          </div>
+
+          <div class="toolbar-controls">
+            <label class="control-group">
+              <span>Search</span>
+              <input type="search" id="userSearchInput" class="control-input" placeholder="Search name or email...">
+            </label>
+
+            <label class="control-group">
+              <span>Behavior Filter</span>
+              <select id="behaviorFilter" class="control-select">
+                <option value="all">All Users</option>
+                <option value="active_24h">Active Today (24h)</option>
+                <option value="active_7d">Active (Last 7 Days)</option>
+                <option value="inactive_7d">Inactive (&gt; 7 Days)</option>
+                <option value="never_login">Never Logged In</option>
+                <option value="has_saved">Has Saved Marks</option>
+                <option value="no_saved">No Saved Marks Yet</option>
+              </select>
+            </label>
+
+            <label class="control-group">
+              <span>Sort By</span>
+              <select id="sortSelect" class="control-select">
+                <option value="lastLogin_desc" selected>Recent Login (Newest first)</option>
+                <option value="lastLogin_asc">Recent Login (Oldest / Inactive first)</option>
+                <option value="createdAt_desc">Signup Date (Newest first)</option>
+                <option value="createdAt_asc">Signup Date (Oldest first)</option>
+                <option value="activity_desc">Most Active (Saved Marksheets)</option>
+                <option value="name_asc">Name (A → Z)</option>
+                <option value="email_asc">Email (A → Z)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="quick-filters" role="group" aria-label="Quick behavior filters">
+          <button type="button" class="filter-chip active" data-filter="all">All</button>
+          <button type="button" class="filter-chip" data-filter="active_24h">Active Today</button>
+          <button type="button" class="filter-chip" data-filter="active_7d">Active 7d</button>
+          <button type="button" class="filter-chip" data-filter="inactive_7d">Inactive &gt; 7d</button>
+          <button type="button" class="filter-chip" data-filter="never_login">Never Logged In</button>
+          <button type="button" class="filter-chip" data-filter="has_saved">Saved Marks</button>
         </div>
 
         <div id="loadingState">
-          <p>Loading users...</p>
+          <p>Loading users and activity...</p>
         </div>
 
         <div class="table-responsive">
           <table class="table" id="usersTable" style="display: none;">
             <thead>
               <tr>
-                <th>Sr No.</th>
-                <th>Email</th>
-                <th>Signup Date</th>
-                <th>Last Login</th>
+                <th>#</th>
+                <th class="sortable" data-sort-col="name">User</th>
+                <th class="sortable" data-sort-col="createdAt">Signup Date</th>
+                <th class="sortable active-sort" data-sort-col="lastLogin">Last Login ↓</th>
+                <th class="sortable" data-sort-col="activity">Saved Activity</th>
               </tr>
             </thead>
-            <tbody id="usersTableBody">
-              <!-- Users will be populated here -->
-            </tbody>
+            <tbody id="usersTableBody"></tbody>
           </table>
         </div>
-      </div>
-    </div>
+      </section>
+    </main>
   </div>
 
   <!-- Chart.js CDN -->

@@ -23,18 +23,15 @@ adminLoginForm.addEventListener('submit', async (e) => {
   const email = emailInput.value.trim();
   const password = passwordInput.value;
 
-  // Validation
   if (!email || !password) {
     showAlert('Please fill in all fields', 'error');
     return;
   }
 
-  // Disable button and show loading
   loginBtn.disabled = true;
   loginBtn.textContent = 'Signing in...';
 
   try {
-    // Call backend admin login API
     const response = await fetch(`${API_BASE_URL}/auth/admin-login`, {
       method: 'POST',
       headers: {
@@ -43,39 +40,35 @@ adminLoginForm.addEventListener('submit', async (e) => {
       body: JSON.stringify({ email, password })
     });
 
-    const data = await response.json();
+    const data = await response.json().catch(() => ({}));
 
-    if (data.success) {
-      // Sign in with custom token
+    if (response.ok && data.success) {
       const userCredential = await auth.signInWithCustomToken(data.adminToken);
+      const idToken = await userCredential.user.getIdToken(true);
 
-      // Get ID Token
-      const idToken = await userCredential.user.getIdToken();
-
-      // Store admin data in localStorage
       localStorage.setItem('adminId', data.adminId);
       localStorage.setItem('adminEmail', email);
-      localStorage.setItem('adminToken', idToken); // Store ID Token, NOT custom token
+      localStorage.setItem('adminToken', idToken);
       localStorage.setItem('isAdmin', 'true');
 
       showAlert('Admin login successful! Redirecting...', 'success');
 
-      // Redirect to admin dashboard
       setTimeout(() => {
         window.location.href = 'admin-dashboard.html';
-      }, 1500);
+      }, 900);
     } else {
       showAlert(data.message || 'Invalid admin credentials', 'error');
       loginBtn.disabled = false;
-      loginBtn.textContent = 'Sign In as Admin';
+      loginBtn.textContent = 'Sign In to Dashboard';
     }
-
   } catch (error) {
     console.error('Admin login error:', error);
-    showAlert('Network error. Please try again.', 'error');
+    const message =
+      error instanceof TypeError
+        ? `Could not reach the backend API (${API_BASE_URL}). Please try again in a moment.`
+        : error.message || 'Network error. Please try again.';
+    showAlert(message, 'error');
     loginBtn.disabled = false;
-    loginBtn.textContent = 'Sign In as Admin';
+    loginBtn.textContent = 'Sign In to Dashboard';
   }
 });
-
-console.log('✅ Admin login page loaded');
