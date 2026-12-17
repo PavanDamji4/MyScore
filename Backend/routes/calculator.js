@@ -36,7 +36,7 @@ router.post('/save', verifyToken, async (req, res) => {
     const userId = req.user.uid;
 
     const validProgramSemester =
-      (program === 'msbte-diploma' && [3, 6].includes(Number(semester)))
+      (program === 'msbte-diploma' && [1, 3, 5, 6].includes(Number(semester)))
       || (program === 'mitvpu-btech-it-le' && Number(semester) === 3);
     if (!validProgramSemester) {
       return res.status(400).json({ success: false, message: 'Unsupported program or semester.' });
@@ -125,7 +125,7 @@ router.get('/latest/:program/:semester', verifyToken, async (req, res) => {
     const { program } = req.params;
     const semester = Number(req.params.semester);
     const validProgramSemester =
-      (program === 'msbte-diploma' && [3, 6].includes(semester))
+      (program === 'msbte-diploma' && [1, 3, 5, 6].includes(semester))
       || (program === 'mitvpu-btech-it-le' && semester === 3);
     if (!validProgramSemester) {
       return res.status(400).json({ success: false, message: 'Unsupported program or semester.' });
