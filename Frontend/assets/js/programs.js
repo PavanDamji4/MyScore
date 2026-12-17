@@ -59,25 +59,25 @@
           <h2>B.Tech IT (Lateral Entry) · 23 Credits</h2>
           <p>9 courses across 50/50 theory and 80/20 lab/CIA subjects with live SGPA, CGPA, scholarship (&gt; 8.25), and target planning.</p>
         </div>
-        <a href="mitvpu-sem3.html" class="summary-cta">Open Semester 3 Calculator →</a>`
+        <a href="mitvpu/sem3.html" class="summary-cta">Open Semester 3 Calculator →</a>`
       : `<div>
-          <span class="banner-eyebrow">Active Tracks · Semesters 3 &amp; 6 Ready</span>
-          <h2>MSBTE Diploma · Two calculators available</h2>
-          <p>Choose Semester 3 (20 credits, 850 marks) or Semester 6 (850 marks) to enter marks, save your work, and export a PDF.</p>
+          <span class="banner-eyebrow">Active Tracks · Semesters 1, 3, 5 &amp; 6 Ready</span>
+          <h2>MSBTE Diploma · Four calculators available</h2>
+          <p>Choose Semester 1, 3, 5 (20 credits, 850 marks), or Semester 6 (850 marks) to enter marks, save your work, and export a PDF.</p>
         </div>
-        <a href="calculator-sem3.html" class="summary-cta">Open Semester 3 Calculator →</a>`;
+        <a href="msbte/sem5.html" class="summary-cta">Open Semester 5 Calculator →</a>`;
   }
 
   const fromSem = isMit ? 3 : 1;
   const toSem = isMit ? 8 : 6;
 
   for (let sem = fromSem; sem <= toSem; sem++) {
-    const active = isMit ? sem === 3 : [3, 6].includes(sem);
+    const active = isMit ? sem === 3 : [1, 3, 5, 6].includes(sem);
     const card = document.createElement(active ? 'a' : 'div');
     card.className = `semester-card ${active ? 'active' : 'disabled'}`;
 
     if (active) {
-      card.href = isMit ? 'mitvpu-sem3.html' : `calculator-sem${sem}.html`;
+      card.href = isMit ? 'mitvpu/sem3.html' : `msbte/sem${sem}.html`;
     } else {
       card.setAttribute('aria-disabled', 'true');
     }
@@ -85,7 +85,13 @@
     const detailText = active
       ? isMit
         ? '9 Subjects · 23 Credits · CGPA'
-        : sem === 3 ? '6 Subjects · 20 Credits · 850 Marks' : '7 Subjects · 850 Marks · %'
+        : sem === 1
+          ? '7 Subjects · 20 Credits · 850 Marks'
+          : sem === 3
+            ? '6 Subjects · 20 Credits · 850 Marks'
+            : sem === 5
+              ? '6 Subjects (incl. Elective) · 20 Credits · 850 Marks'
+              : '7 Subjects · 850 Marks · %'
       : 'Not available yet';
 
     card.innerHTML = `
@@ -116,7 +122,7 @@
         </article>`
       : `<article class="info-card">
           <h3>MSBTE Weightage</h3>
-          <p>Semester 3 follows the MSBTE K Scheme: FA-TH, SA-TH, FA-PR, SA-PR and SLA weightages.</p>
+          <p>Semesters 1, 3 &amp; 5 follow the MSBTE K Scheme: FA-TH, SA-TH, FA-PR, SA-PR and SLA weightages.</p>
         </article>
         <article class="info-card">
           <h3>Auto-Save &amp; Print</h3>

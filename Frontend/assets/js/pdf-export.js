@@ -74,7 +74,7 @@ function generatePDF() {
     const rowData = [];
 
     // Sr
-    rowData.push(index + 1);
+    rowData.push(row.children[0]?.innerText.trim() || String(index + 1));
 
     // Course Title
     rowData.push(row.querySelector('.course-title').innerText.trim());

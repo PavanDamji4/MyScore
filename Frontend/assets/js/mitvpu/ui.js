@@ -7,7 +7,7 @@
   const uid = localStorage.getItem('userId');
   const email = localStorage.getItem('userEmail');
   if (!uid || !email) {
-    window.location.href = 'login.html';
+    window.location.href = '../login.html';
     return;
   }
 
@@ -880,10 +880,10 @@
     ['userId', 'userEmail', 'userName', 'token'].forEach((k) => localStorage.removeItem(k));
     if (typeof auth !== 'undefined') {
       auth.signOut().finally(() => {
-        window.location.href = 'login.html';
+        window.location.href = '../login.html';
       });
     } else {
-      window.location.href = 'login.html';
+      window.location.href = '../login.html';
     }
   });
 

@@ -3,7 +3,7 @@ const userId = localStorage.getItem('userId');
 const userEmail = localStorage.getItem('userEmail');
 
 if (!userId || !userEmail) {
-  window.location.href = 'login.html';
+  window.location.href = '../login.html';
 }
 
 // Get all input fields
@@ -114,14 +114,14 @@ printBtn.addEventListener('click', () => {
 // Back button
 backBtn.addEventListener('click', () => {
   localStorage.setItem('lastProgram', 'msbte-diploma');
-  window.location.href = 'program-semesters.html';
+  window.location.href = '../program-semesters.html';
 });
 
 // Logout
 logoutBtn.addEventListener('click', () => {
   ['userId', 'userEmail', 'userName', 'token'].forEach((key) => localStorage.removeItem(key));
   auth.signOut().then(() => {
-    window.location.href = 'login.html';
+    window.location.href = '../login.html';
   });
 });
 
@@ -196,7 +196,16 @@ document.getElementById('loadSavedBtn')?.addEventListener('click', async (event)
 
     const rows = document.querySelectorAll('tbody tr');
     saved.subjects.forEach((subject, index) => {
-      const rowInputs = rows[index]?.querySelectorAll('.marks-input');
+      const row = rows[index];
+      const select = row?.querySelector('.elective-select');
+      if (select && subject.name) {
+        const match = Array.from(select.options).find((opt) => opt.value.endsWith(`|${subject.name}`));
+        if (match) {
+          select.value = match.value;
+          applyElectiveSelection(select);
+        }
+      }
+      const rowInputs = row?.querySelectorAll('.marks-input');
       const marks = Array.isArray(subject.marks) ? subject.marks : [];
       rowInputs?.forEach((input, markIndex) => {
         input.value = marks[markIndex] ?? '';
@@ -226,6 +235,27 @@ if (pdfBtn) {
     generatePDF();
   });
 }
+
+// Elective subject selector (e.g., Semester 5 Elective 1)
+function applyElectiveSelection(select) {
+  const [abbr, code, title] = String(select.value || '').split('|');
+  const row = select.closest('tr');
+  if (!row || !abbr || !code || !title) return;
+  const titleEl = row.querySelector('.course-title');
+  const abbrEl = row.querySelector('.course-abbr');
+  const codeEl = row.querySelector('.course-code');
+  if (titleEl) titleEl.textContent = title;
+  if (abbrEl) abbrEl.textContent = abbr;
+  if (codeEl) codeEl.textContent = code;
+}
+
+document.querySelectorAll('.elective-select').forEach((select) => {
+  applyElectiveSelection(select);
+  select.addEventListener('change', () => {
+    applyElectiveSelection(select);
+    autoSave();
+  });
+});
 
 // Add auto-save to inputs
 inputs.forEach(input => {
