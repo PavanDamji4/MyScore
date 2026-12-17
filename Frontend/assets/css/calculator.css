@@ -130,11 +130,31 @@ body {
 }
 
 /* Column Widths */
-.course-title {
+.course-title,
+.course-title-cell {
   text-align: left !important;
   font-weight: 600;
   color: #1e293b;
   min-width: 250px;
+}
+
+.elective-select {
+  display: block;
+  width: 100%;
+  margin-top: 0.45rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #0f172a;
+  background-color: #ffffff;
+}
+
+.elective-select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.12);
 }
 
 .course-abbr,
