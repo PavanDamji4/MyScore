@@ -32,8 +32,11 @@
 
 ## Features
 
-### MSBTE Diploma (Semester 6)
-- Complete 7-subject marksheet (`MAN`, `ETI`, `SFT`, `CSS`, `MAD`, `CPE`, and Elective) totaling **850 marks**.
+### MSBTE Diploma (Semesters 1, 3, 5 &amp; 6)
+- **Semester 1 (K-Scheme, 20 credits):** 7 compulsory subjects (`BMS`, `ENG`, `BSC` Physics &amp; Chemistry, `ICT`, `WPC`, `YAM`, `EGP`) out of **850 marks**.
+- **Semester 3 (K-Scheme, 20 credits):** 6 compulsory subjects (`DSU`, `DMS`, `DTE`, `OOP`, `CGR`, `EIC`) out of **850 marks**.
+- **Semester 5 (K-Scheme, 20 credits):** 5 compulsory subjects (`OSY`, `STE`, `ENDS`, `SPI`, `ITR`) + Elective 1 (`ACN`, `CLC`, `DAN`) out of **850 marks**.
+- **Semester 6:** 7-subject marksheet (`MAN`, `ETI`, `SFT`, `CSS`, `MAD`, `CPE`, and Elective) totaling **850 marks**.
 - Instant live subject totals and overall percentage updates.
 - Cloud auto-save, one-click restore (`Load Saved`), print layout, and **A4 PDF marksheet export**.
 
@@ -90,8 +93,13 @@ MyScore/
 │   ├── login.html & signup.html    # Email/Password + Google Sign-In
 │   ├── programs.html               # MSBTE Diploma vs MIT-VPU selector
 │   ├── program-semesters.html      # Semester card selector
-│   ├── calculator-sem6.html        # MSBTE Semester 6 calculator
-│   ├── mitvpu-sem3.html            # MIT-VPU Semester 3 calculator & planners
+│   ├── msbte/                      # MSBTE Diploma semester calculators
+│   │   ├── sem1.html               # MSBTE Semester 1 calculator
+│   │   ├── sem3.html               # MSBTE Semester 3 calculator
+│   │   ├── sem5.html               # MSBTE Semester 5 calculator
+│   │   └── sem6.html               # MSBTE Semester 6 calculator
+│   ├── mitvpu/                     # MIT-VPU B.Tech IT semester calculators
+│   │   └── sem3.html               # MIT-VPU Semester 3 calculator & planners
 │   ├── profile.html                # Student profile editor
 │   ├── admin-login.html & admin-dashboard.html
 │   └── vercel.json                 # Vercel static config (`framework: null`, `cleanUrls`)
