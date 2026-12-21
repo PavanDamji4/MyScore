@@ -17,8 +17,8 @@
           <img src="./assets/img/logo.png" alt="MyScore Logo">
         </span>
         <div>
-          <h1 class="dashboard-title">Your dashboard</h1>
-          <p class="dashboard-subtitle">Choose a program to continue</p>
+          <h1 class="dashboard-title">Student Workspace</h1>
+          <p class="dashboard-subtitle" id="welcomeGreeting">Choose your academic program to continue</p>
         </div>
       </div>
       <div class="user-info">
@@ -28,53 +28,92 @@
       </div>
     </header>
 
-    <section class="track-banner" aria-label="Welcome">
-      <div>
-        <span class="banner-eyebrow">Welcome to MyScore</span>
-        <h2>Your academic progress, made clear.</h2>
-        <p>Pick your program to view semesters and track your scores.</p>
+    <section class="track-banner" aria-label="Workspace overview">
+      <div class="banner-copy">
+        <span class="banner-eyebrow">MyScore · Academic Workspace</span>
+        <h2>Track Every Semester With Zero Guesswork</h2>
+        <p>Select your university track to enter marks, save progress when you want, and export clean PDF marksheets.</p>
       </div>
-      <span class="banner-mark" aria-hidden="true">MS</span>
+      <div class="banner-pills" aria-hidden="true">
+        <div class="banner-pill">
+          <strong>2</strong>
+          <span>Programs</span>
+        </div>
+        <div class="banner-pill">
+          <strong>5</strong>
+          <span>Calculators</span>
+        </div>
+        <div class="banner-pill">
+          <strong>Custom</strong>
+          <span>Save &amp; PDF</span>
+        </div>
+      </div>
     </section>
 
+    <div class="section-label-row">
+      <h2>Choose Your Program</h2>
+      <span>Select a track to open available semesters</span>
+    </div>
+
     <section class="program-grid" aria-label="Available programs">
-      <a class="program-choice" href="program-semesters.html" data-program="msbte-diploma">
+      <a class="program-choice program-choice-msbte" href="program-semesters.html" data-program="msbte-diploma">
         <div class="choice-top">
-          <span class="overline">Diploma · Percentage</span>
-          <span class="status-pill status-pill-ready">Sem 1, 3, 5 &amp; 6 Active</span>
+          <span class="overline">MSBTE · K-Scheme &amp; Diploma</span>
+          <span class="status-pill status-pill-ready">4 Semesters Live</span>
         </div>
         <h2>MSBTE Diploma</h2>
-        <p>Enter theory, practical, and SLA marks to see your semester percentage.</p>
+        <p>Calculate exact semester totals and percentages across Theory (FA-TH &amp; SA-TH), Practical (FA-PR &amp; SA-PR), and SLA marks.</p>
         <div class="choice-meta">
-          <span>Semesters 1, 3, 5 &amp; 6 available</span>
-          <span>850 marks</span>
+          <span>Sem 1, 3, 5 &amp; 6</span>
+          <span>850 Marks Scale</span>
+          <span>Elective Picker</span>
         </div>
         <ul class="choice-list">
-          <li>Automatic subject totals</li>
-          <li>Saved marks and PDF export</li>
+          <li>Instant subject total &amp; live percentage</li>
+          <li>Custom Save Marks &amp; Load Saved anytime</li>
+          <li>Official K-Scheme passing criteria &amp; A4 PDF</li>
         </ul>
-        <span class="program-cta">Open MSBTE Semesters →</span>
+        <span class="program-cta">Explore MSBTE Semesters <span class="cta-arrow" aria-hidden="true">→</span></span>
       </a>
 
       <a class="program-choice program-choice-featured" href="program-semesters.html" data-program="mitvpu-btech-it-le">
         <div class="choice-top">
-          <span class="overline">B.Tech IT · Lateral Entry · CGPA</span>
-          <span class="status-pill status-pill-blue">Sem 3 Active</span>
+          <span class="overline">B.Tech IT · Lateral Entry</span>
+          <span class="status-pill status-pill-blue">Sem 3 Live</span>
         </div>
         <h2>MIT-VPU</h2>
-        <p>Track your semester results with live SGPA, CGPA, and score planning.</p>
+        <p>Built for MIT-VPU B.Tech IT Lateral Entry with live SGPA &amp; CGPA, 50/50 &amp; 80/20 CIA/ESA rules, and scholarship tracking.</p>
         <div class="choice-meta">
-          <span>Semester 3 available</span>
-          <span>9 courses</span>
+          <span>23 Credits</span>
+          <span>9 Courses</span>
+          <span>Scholarship &gt; 8.25</span>
         </div>
         <ul class="choice-list">
-          <li>Live SGPA and CGPA</li>
-          <li>Scholarship progress and target planner</li>
+          <li>Instant SGPA &amp; CGPA on every keystroke</li>
+          <li>DLCA minor scale selector (15 or 20)</li>
+          <li>Target Final Marks &amp; Sem 4 SGPA planner</li>
         </ul>
-        <span class="program-cta">Open MIT-VPU Semesters →</span>
+        <span class="program-cta">Explore MIT-VPU Semesters <span class="cta-arrow" aria-hidden="true">→</span></span>
       </a>
     </section>
 
+    <section class="info-strip" aria-label="Workspace highlights">
+      <article class="info-card">
+        <span class="info-tag">01 · Control</span>
+        <h3>Custom Cloud Saving</h3>
+        <p>Experiment freely with "what-if" scores and click Save Marks only when you want to store them to your account.</p>
+      </article>
+      <article class="info-card">
+        <span class="info-tag">02 · Accuracy</span>
+        <h3>Official Scheme Rules</h3>
+        <p>Built-in weightages, passing minimums, credit-point formulas, and scholarship thresholds keep calculations exact.</p>
+      </article>
+      <article class="info-card">
+        <span class="info-tag">03 · Portable</span>
+        <h3>Mobile-Ready &amp; PDF Export</h3>
+        <p>Use clean card inputs on any phone screen and download named A4 PDF marksheets in one tap.</p>
+      </article>
+    </section>
   </main>
 
   <!-- Firebase SDK -->

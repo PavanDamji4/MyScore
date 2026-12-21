@@ -36,3 +36,26 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   }, { threshold: 0.12 });
   revealItems.forEach((item) => revealObserver.observe(item));
 }
+
+// Interactive hero contour hover glow & subtle parallax
+const heroSection = document.querySelector('.hero');
+const contoursSvg = document.querySelector('.hero-contours');
+if (heroSection && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const updateHeroPointer = (e) => {
+    const rect = heroSection.getBoundingClientRect();
+    const xPct = ((e.clientX - rect.left) / rect.width) * 100;
+    const yPct = ((e.clientY - rect.top) / rect.height) * 100;
+    heroSection.style.setProperty('--mx', `${xPct.toFixed(1)}%`);
+    heroSection.style.setProperty('--my', `${yPct.toFixed(1)}%`);
+    if (contoursSvg) {
+      const dx = ((xPct - 50) / 50) * -8;
+      const dy = ((yPct - 50) / 50) * -6;
+      contoursSvg.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(1.02)`;
+    }
+  };
+  heroSection.addEventListener('pointerenter', updateHeroPointer);
+  heroSection.addEventListener('pointermove', updateHeroPointer);
+  heroSection.addEventListener('pointerleave', () => {
+    if (contoursSvg) contoursSvg.style.transform = 'translate3d(0, 0, 0) scale(1)';
+  });
+}

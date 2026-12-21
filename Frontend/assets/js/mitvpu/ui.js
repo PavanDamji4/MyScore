@@ -618,7 +618,7 @@
     renderPlanner();
     renderMath();
     saveLocal();
-    scheduleSave();
+    $('#notice').textContent = 'Unsaved changes — click Save Marks to store in your account.';
   }
 
   $('#courseList').addEventListener('input', (e) => handleCourseEdit(e.target));
@@ -690,13 +690,18 @@
     window.print();
   });
 
-  let saveTimer;
-  function scheduleSave() {
-    clearTimeout(saveTimer);
-    saveTimer = setTimeout(saveRemote, 2000);
+  const saveBtn = $('#saveBtn');
+  if (saveBtn) {
+    saveBtn.addEventListener('click', saveRemote);
   }
 
   async function saveRemote() {
+    const button = $('#saveBtn');
+    const originalHtml = button ? button.innerHTML : '';
+    if (button) {
+      button.disabled = true;
+      button.textContent = 'Saving…';
+    }
     const rs = liveResults();
     const sgpaVal = E.liveSgpa(rs, courses);
     const pts = E.liveCreditPoints(rs, courses);
@@ -743,9 +748,14 @@
         })
       });
       if (!resp.ok) throw new Error('Save request failed');
-      $('#notice').textContent = 'Saved to your account.';
-    } catch {
-      $('#notice').textContent = 'Auto-save unavailable offline. Your marks are safely stored in this browser.';
+      $('#notice').textContent = 'Semester 3 marks saved to your account.';
+    } catch (err) {
+      $('#notice').textContent = err.message || 'Could not save to cloud. Your entries remain in this browser.';
+    } finally {
+      if (button) {
+        button.disabled = false;
+        button.innerHTML = originalHtml;
+      }
     }
   }
 

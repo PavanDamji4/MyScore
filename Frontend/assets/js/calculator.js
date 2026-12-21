@@ -96,6 +96,43 @@ inputs.forEach(input => {
   input.addEventListener('change', () => validateInput(input));
 });
 
+// Add responsive mobile field labels on each input cell & subject total
+(function labelResponsiveCells() {
+  const topHeaders = Array.from(document.querySelectorAll('.calculator-table thead tr:first-child th'));
+  const colNames = [
+    topHeaders[4]?.textContent.trim() || 'FA-TH',
+    topHeaders[5]?.textContent.trim() || 'SA-TH',
+    topHeaders[6]?.textContent.trim() || 'FA-PR',
+    topHeaders[7]?.textContent.trim() || 'SA-PR',
+    topHeaders[8]?.textContent.trim() || 'SLA'
+  ];
+  document.querySelectorAll('tbody tr').forEach((row) => {
+    const cells = row.children;
+    [5, 7, 9, 11, 13].forEach((cellIdx, groupIdx) => {
+      const cell = cells[cellIdx];
+      const inp = cell?.querySelector('input');
+      if (cell && inp) {
+        const max = inp.getAttribute('data-max');
+        cell.classList.add('input-cell');
+        cell.setAttribute('data-field', `${colNames[groupIdx]} (Max ${max})`);
+      }
+    });
+    const totalCell = row.querySelector('.subject-total');
+    if (totalCell) totalCell.setAttribute('data-field', 'Subject Total');
+  });
+})();
+
+const noticeEl = document.getElementById('calculatorNotice');
+function setNotice(msg, isError = false) {
+  if (!noticeEl) return;
+  noticeEl.textContent = msg;
+  noticeEl.style.color = isError ? '#b91c1c' : '#166534';
+}
+
+function markUnsaved() {
+  setNotice('Unsaved changes — click Save Marks when ready.');
+}
+
 // Clear all inputs
 clearBtn.addEventListener('click', () => {
   if (confirm('Are you sure you want to clear all marks?')) {
@@ -103,6 +140,7 @@ clearBtn.addEventListener('click', () => {
       input.value = '';
     });
     calculateGrandTotal();
+    setNotice('Marks cleared. Click Save Marks if you want to overwrite your saved record.');
   }
 });
 
@@ -125,59 +163,63 @@ logoutBtn.addEventListener('click', () => {
   });
 });
 
-// Save calculation to Firestore (optional - auto-save on change)
-let saveTimeout;
-function autoSave() {
-  clearTimeout(saveTimeout);
-  saveTimeout = setTimeout(async () => {
+// Custom manual Save Marks button (saves to Firestore only when user clicks Save)
+const saveBtn = document.getElementById('saveBtn');
+saveBtn?.addEventListener('click', async () => {
+  const originalContent = saveBtn.innerHTML;
+  saveBtn.disabled = true;
+  saveBtn.textContent = 'Saving…';
+
+  try {
     const { grandTotal, percentage } = calculateGrandTotal();
+    const token = await getFreshAuthToken();
+    const subjects = [];
+    document.querySelectorAll('tbody tr').forEach((row) => {
+      const subjectName = row.querySelector('.course-title').textContent.trim();
+      const subjectInputs = row.querySelectorAll('.marks-input');
+      const marks = [];
 
-    if (grandTotal > 0) {
-      try {
-        const token = await getFreshAuthToken();
-        // Collect all marks data
-        const subjects = [];
-        document.querySelectorAll('tbody tr').forEach(row => {
-          const subjectName = row.querySelector('.course-title').textContent.trim();
-          const subjectInputs = row.querySelectorAll('.marks-input');
-          const marks = [];
+      subjectInputs.forEach((input) => {
+        marks.push(input.value === '' ? '' : parseInt(input.value, 10) || 0);
+      });
 
-          subjectInputs.forEach(input => {
-            marks.push(parseInt(input.value) || 0);
-          });
+      subjects.push({
+        name: subjectName,
+        marks,
+        total: calculateSubjectTotal(row)
+      });
+    });
 
-          subjects.push({
-            name: subjectName,
-            marks: marks,
-            total: calculateSubjectTotal(row)
-          });
-        });
+    const response = await fetch(`${API_BASE_URL}/calculator/save`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+      },
+      body: JSON.stringify({
+        program: 'msbte-diploma',
+        semester: CALCULATOR_SEMESTER,
+        subjects,
+        totalObtained: grandTotal,
+        totalMax: TOTAL_MAX_MARKS,
+        percentage: parseFloat(percentage)
+      })
+    });
 
-        // Save to Firestore via API
-        const response = await fetch(`${API_BASE_URL}/calculator/save`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`
-          },
-          body: JSON.stringify({
-            program: 'msbte-diploma',
-            semester: CALCULATOR_SEMESTER,
-            subjects: subjects,
-            totalObtained: grandTotal,
-            totalMax: TOTAL_MAX_MARKS,
-            percentage: parseFloat(percentage)
-          })
-        });
-
-        const data = await response.json();
-        console.log('Auto-saved:', data);
-      } catch (error) {
-        console.error('Auto-save error:', error);
-      }
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || 'Could not save marks.');
     }
-  }, 2000); // Save 2 seconds after user stops typing
-}
+
+    setNotice(`Semester ${CALCULATOR_SEMESTER} marks saved to your account.`);
+  } catch (error) {
+    console.error('Save error:', error);
+    setNotice(error.message || 'Could not save marks. Please check your connection.', true);
+  } finally {
+    saveBtn.disabled = false;
+    saveBtn.innerHTML = originalContent;
+  }
+});
 
 document.getElementById('loadSavedBtn')?.addEventListener('click', async (event) => {
   const button = event.currentTarget;
@@ -253,13 +295,13 @@ document.querySelectorAll('.elective-select').forEach((select) => {
   applyElectiveSelection(select);
   select.addEventListener('change', () => {
     applyElectiveSelection(select);
-    autoSave();
+    markUnsaved();
   });
 });
 
-// Add auto-save to inputs
+// Show unsaved hint when marks are edited
 inputs.forEach(input => {
-  input.addEventListener('input', autoSave);
+  input.addEventListener('input', markUnsaved);
 });
 
 // Initial calculation

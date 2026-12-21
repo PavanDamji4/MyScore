@@ -143,6 +143,19 @@ button.primary {
   box-shadow: 0 2px 6px rgb(37 99 235 / 0.25);
 }
 
+button.btn-save {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  border-color: #059669;
+  box-shadow: 0 2px 8px rgb(16 185 129 / 0.24);
+}
+
+button.btn-save:hover {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  border-color: #047857;
+  transform: translateY(-1px);
+}
+
 button.primary:hover {
   background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
   transform: translateY(-1px);
@@ -912,11 +925,19 @@ footer {
   }
   .ms3-user {
     width: 100%;
+    gap: 0.45rem;
+  }
+  .ms3-user #studentEmail {
+    width: 100%;
+    margin-bottom: 0.15rem;
   }
   .page-actions {
     width: 100%;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
+  }
+  .page-actions .btn-save {
+    grid-column: 1 / -1;
   }
   .summary {
     position: static;
